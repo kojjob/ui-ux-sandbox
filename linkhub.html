@@ -618,7 +618,7 @@
             </aside>
 
             <!-- Main chat area -->
-            <main class="flex-1 p-4 sm:p-6 flex flex-col gap-5 overflow-y-auto" aria-label="Chat messages">
+            <div class="flex-1 p-4 sm:p-6 flex flex-col gap-5 overflow-y-auto" role="region" aria-label="Chat messages">
 
               <!-- Message 1: Sarah Chen -->
               <article class="flex items-start gap-3">
@@ -695,12 +695,12 @@
                   </div>
                   <p class="text-sm text-slate-300 inline-flex items-center gap-1.5 flex-wrap">
                     Hopping into a huddle in #engineering if anyone wants to join.
-                    <i data-lucide="video" class="w-4 h-4 text-teal-400 inline-block" aria-label="video huddle"></i>
+                    <i data-lucide="video" class="w-4 h-4 text-teal-400 inline-block" aria-hidden="true"></i>
                   </p>
                 </div>
               </article>
 
-            </main>
+            </div>
 
             <!-- Right sidebar: Thread panel hint -->
             <aside class="hidden lg:block w-48 border-l border-base-700 p-4 flex-shrink-0 opacity-60" aria-label="Thread panel">
@@ -1092,7 +1092,7 @@
               <span class="font-semibold text-teal-50">Is there a free trial?</span>
               <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-400 flex-shrink-0"></i>
             </button>
-            <div id="faq-1" class="faq-answer">
+            <div id="faq-1" class="faq-answer" aria-hidden="true">
               <p class="pb-5 text-slate-400 leading-relaxed">The Free plan is free forever. Pro includes a 14-day trial with full access — no credit card required.</p>
             </div>
           </div>
@@ -1102,7 +1102,7 @@
               <span class="font-semibold text-teal-50">Can I import from Slack?</span>
               <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-400 flex-shrink-0"></i>
             </button>
-            <div id="faq-2" class="faq-answer">
+            <div id="faq-2" class="faq-answer" aria-hidden="true">
               <p class="pb-5 text-slate-400 leading-relaxed">Yes. One-click Slack import brings over your channels, messages, and files. Most teams are fully migrated within minutes.</p>
             </div>
           </div>
@@ -1112,7 +1112,7 @@
               <span class="font-semibold text-teal-50">How secure is LinkHub?</span>
               <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-400 flex-shrink-0"></i>
             </button>
-            <div id="faq-3" class="faq-answer">
+            <div id="faq-3" class="faq-answer" aria-hidden="true">
               <p class="pb-5 text-slate-400 leading-relaxed">End-to-end encryption on all messages, SOC 2 Type II certified, GDPR compliant. Your data is yours.</p>
             </div>
           </div>
@@ -1122,7 +1122,7 @@
               <span class="font-semibold text-teal-50">What integrations do you support?</span>
               <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-400 flex-shrink-0"></i>
             </button>
-            <div id="faq-4" class="faq-answer">
+            <div id="faq-4" class="faq-answer" aria-hidden="true">
               <p class="pb-5 text-slate-400 leading-relaxed">200+ integrations including GitHub, Figma, Google Drive, Jira, Linear, and more. Custom webhooks available on Pro and Enterprise.</p>
             </div>
           </div>
@@ -1132,7 +1132,7 @@
               <span class="font-semibold text-teal-50">Can I use LinkHub on mobile?</span>
               <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-400 flex-shrink-0"></i>
             </button>
-            <div id="faq-5" class="faq-answer">
+            <div id="faq-5" class="faq-answer" aria-hidden="true">
               <p class="pb-5 text-slate-400 leading-relaxed">Native iOS and Android apps with full feature parity. Everything syncs in real time.</p>
             </div>
           </div>
@@ -1142,7 +1142,7 @@
               <span class="font-semibold text-teal-50">How does billing work?</span>
               <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-400 flex-shrink-0"></i>
             </button>
-            <div id="faq-6" class="faq-answer">
+            <div id="faq-6" class="faq-answer" aria-hidden="true">
               <p class="pb-5 text-slate-400 leading-relaxed">Monthly or annual billing (save 20% annually). Cancel anytime — no contracts, no questions.</p>
             </div>
           </div>
@@ -1293,7 +1293,7 @@
         }
       });
 
-      document.querySelectorAll('.mobile-link').forEach(link => {
+      document.querySelectorAll('#mobile-menu a').forEach(link => {
         link.addEventListener('click', () => {
           mobileMenu.classList.add('hidden');
           mobileMenuBtn.setAttribute('aria-expanded', 'false');
@@ -1321,8 +1321,10 @@
     // 5. Smooth scroll for anchor links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', (e) => {
+        const href = anchor.getAttribute('href');
+        if (!href || href === '#') return;
         e.preventDefault();
-        const target = document.querySelector(anchor.getAttribute('href'));
+        const target = document.querySelector(href);
         if (target) {
           target.scrollIntoView({ behavior: 'smooth' });
         }
@@ -1341,6 +1343,7 @@
       document.querySelectorAll('.faq-answer.open').forEach(openAnswer => {
         openAnswer.classList.remove('open');
         openAnswer.style.maxHeight = '0';
+        openAnswer.setAttribute('aria-hidden', 'true');
       });
       document.querySelectorAll('.faq-chevron.open').forEach(openChevron => {
         openChevron.classList.remove('open');
@@ -1351,6 +1354,7 @@
       if (!isOpen) {
         answer.classList.add('open');
         answer.style.maxHeight = answer.scrollHeight + 'px';
+        answer.setAttribute('aria-hidden', 'false');
         chevron.classList.add('open');
         btn.setAttribute('aria-expanded', 'true');
       }
