@@ -1260,5 +1260,166 @@
     </div>
   </footer>
 
+  <script>
+    // 1. Lucide icon initialization
+    lucide.createIcons();
+
+    // 2. IntersectionObserver for scroll animations
+    const animatedEls = document.querySelectorAll('.fade-up, .fade-in, .scale-in, .slide-right, .slide-left');
+    const scrollObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          scrollObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    animatedEls.forEach(el => scrollObserver.observe(el));
+
+    // 3. Mobile nav toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+        mobileMenu.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isExpanded));
+        const icon = mobileMenuBtn.querySelector('[data-lucide]');
+        if (icon) {
+          icon.setAttribute('data-lucide', isExpanded ? 'menu' : 'x');
+          lucide.createIcons();
+        }
+      });
+
+      document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          const icon = mobileMenuBtn.querySelector('[data-lucide]');
+          if (icon) {
+            icon.setAttribute('data-lucide', 'menu');
+            lucide.createIcons();
+          }
+        });
+      });
+    }
+
+    // 4. Navbar shadow on scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (navbar) {
+        if (window.scrollY > 20) {
+          navbar.style.boxShadow = '0 8px 32px rgba(0,0,0,0.4)';
+        } else {
+          navbar.style.boxShadow = '';
+        }
+      }
+    }, { passive: true });
+
+    // 5. Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = document.querySelector(anchor.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // 6. FAQ accordion with keyboard navigation
+    const faqButtons = Array.from(document.querySelectorAll('[data-faq-btn]'));
+
+    function toggleFaq(btn) {
+      const answer = document.getElementById(btn.getAttribute('aria-controls'));
+      const chevron = btn.querySelector('.faq-chevron');
+      const isOpen = answer.classList.contains('open');
+
+      // Close all others
+      document.querySelectorAll('.faq-answer.open').forEach(openAnswer => {
+        openAnswer.classList.remove('open');
+        openAnswer.style.maxHeight = '0';
+      });
+      document.querySelectorAll('.faq-chevron.open').forEach(openChevron => {
+        openChevron.classList.remove('open');
+      });
+      faqButtons.forEach(b => b.setAttribute('aria-expanded', 'false'));
+
+      // Toggle clicked
+      if (!isOpen) {
+        answer.classList.add('open');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+        chevron.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    faqButtons.forEach(btn => {
+      btn.addEventListener('click', () => toggleFaq(btn));
+      btn.addEventListener('keydown', (e) => {
+        const index = faqButtons.indexOf(btn);
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          faqButtons[(index + 1) % faqButtons.length].focus();
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          faqButtons[(index - 1 + faqButtons.length) % faqButtons.length].focus();
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          faqButtons[0].focus();
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          faqButtons[faqButtons.length - 1].focus();
+        }
+      });
+    });
+
+    // 7. Counter animation
+    function animateCounter(el) {
+      const target = parseFloat(el.getAttribute('data-target'));
+      const isDecimal = target % 1 !== 0;
+      const duration = 2000;
+      const start = performance.now();
+
+      function update(now) {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = target * eased;
+        el.textContent = isDecimal ? current.toFixed(1) : Math.floor(current).toLocaleString();
+        if (progress < 1) requestAnimationFrame(update);
+      }
+      requestAnimationFrame(update);
+    }
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.querySelectorAll('[data-target]').forEach(animateCounter);
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+
+    const statsSection = document.getElementById('stats');
+    if (statsSection) counterObserver.observe(statsSection);
+
+    // 8. Bar-fill animation
+    const barFills = document.querySelectorAll('.bar-fill');
+    const barObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const width = entry.target.getAttribute('data-width');
+          if (width) entry.target.style.width = width;
+          barObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    barFills.forEach(el => barObserver.observe(el));
+  </script>
+
 </body>
 </html>
