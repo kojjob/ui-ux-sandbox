@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inkwell -- Stories on Design, Technology & Culture</title>
+  <meta name="description" content="Inkwell is a modern editorial blog exploring the intersection of design, technology, and culture.">
+
+  <!-- Google Fonts -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Public+Sans:wght@300;400;500;600;700&display=swap');
+  </style>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Libre Bodoni"', 'Georgia', 'serif'],
+            sans: ['"Public Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            ink: {
+              DEFAULT: '#18181B',
+              secondary: '#3F3F46',
+              cta: '#EC4899',
+              bg: '#FAFAFA',
+              text: '#09090B',
+            },
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Public Sans', system-ui, sans-serif;
+      background-color: #FAFAFA;
+      color: #09090B;
+    }
+
+    /* Hide scrollbar for category filter */
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Scroll-triggered fade-in */
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .fade-in-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in-up {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Image zoom on card hover */
+    .card-img-zoom {
+      transition: transform 0.5s ease;
+    }
+    .group:hover .card-img-zoom {
+      transform: scale(1.05);
+    }
+
+    /* Active nav link underline */
+    .nav-link-active {
+      position: relative;
+    }
+    .nav-link-active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 2px;
+      background-color: #EC4899;
+      border-radius: 1px;
+    }
+
+    /* Line clamp */
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+
+<body class="bg-ink-bg text-ink-text font-sans antialiased">
+
+  <!-- ========================================== -->
+  <!-- 1. NAVIGATION -->
+  <!-- ========================================== -->
+  <nav id="main-nav" class="fixed top-5 left-5 right-5 z-50 bg-white/90 backdrop-blur-md border border-slate-200 rounded-2xl shadow-sm transition-shadow duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <a href="blog.html" class="flex items-center gap-2 cursor-pointer group" aria-label="Inkwell home">
+          <svg class="w-6 h-6 text-ink-cta transition-transform duration-300 group-hover:rotate-[-12deg]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>
+            <path d="M15 5l4 4"/>
+          </svg>
+          <span class="font-serif italic text-xl font-semibold text-ink">Inkwell</span>
+        </a>
+
+        <!-- Desktop Links -->
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#stories" class="text-sm font-medium text-ink-secondary hover:text-ink transition-colors cursor-pointer nav-link-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta focus-visible:ring-offset-2 rounded-sm">Stories</a>
+          <a href="#grid" class="text-sm font-medium text-ink-secondary hover:text-ink transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta focus-visible:ring-offset-2 rounded-sm">Design</a>
+          <a href="#grid" class="text-sm font-medium text-ink-secondary hover:text-ink transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta focus-visible:ring-offset-2 rounded-sm">Technology</a>
+          <a href="#grid" class="text-sm font-medium text-ink-secondary hover:text-ink transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta focus-visible:ring-offset-2 rounded-sm">Culture</a>
+          <a href="#footer" class="text-sm font-medium text-ink-secondary hover:text-ink transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta focus-visible:ring-offset-2 rounded-sm">About</a>
+        </div>
+
+        <!-- Right Side -->
+        <div class="flex items-center gap-3">
+          <!-- Search Button -->
+          <button class="p-2 rounded-xl text-ink-secondary hover:text-ink hover:bg-slate-100 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta focus-visible:ring-offset-2" aria-label="Search">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.35-4.35"/>
+            </svg>
+          </button>
+
+          <!-- Subscribe Button (desktop) -->
+          <a href="#newsletter" class="hidden sm:inline-flex items-center px-5 py-2 bg-ink-cta text-white text-sm font-semibold rounded-xl hover:bg-pink-600 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta focus-visible:ring-offset-2">
+            Subscribe
+          </a>
+
+          <!-- Mobile Hamburger -->
+          <button id="menu-toggle" class="md:hidden p-2 rounded-xl text-ink-secondary hover:text-ink hover:bg-slate-100 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta focus-visible:ring-offset-2" aria-label="Toggle menu" aria-expanded="false">
+            <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+            <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="md:hidden hidden pb-4 border-t border-slate-100 mt-2 pt-4">
+        <div class="flex flex-col gap-3">
+          <a href="#stories" class="text-sm font-medium text-ink-secondary hover:text-ink px-3 py-2 rounded-lg hover:bg-slate-50 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta">Stories</a>
+          <a href="#grid" class="text-sm font-medium text-ink-secondary hover:text-ink px-3 py-2 rounded-lg hover:bg-slate-50 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta">Design</a>
+          <a href="#grid" class="text-sm font-medium text-ink-secondary hover:text-ink px-3 py-2 rounded-lg hover:bg-slate-50 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta">Technology</a>
+          <a href="#grid" class="text-sm font-medium text-ink-secondary hover:text-ink px-3 py-2 rounded-lg hover:bg-slate-50 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta">Culture</a>
+          <a href="#footer" class="text-sm font-medium text-ink-secondary hover:text-ink px-3 py-2 rounded-lg hover:bg-slate-50 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta">About</a>
+          <a href="#newsletter" class="sm:hidden inline-flex items-center justify-center px-5 py-2.5 bg-ink-cta text-white text-sm font-semibold rounded-xl hover:bg-pink-600 transition-colors cursor-pointer mt-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta">
+            Subscribe
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ========================================== -->
+  <!-- 2. HERO / FEATURED POST -->
+  <!-- ========================================== -->
+  <section id="stories" class="pt-28 sm:pt-32 pb-16 px-5 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-0 bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm fade-in-up">
+        <!-- Image (60%) -->
+        <div class="lg:col-span-3 overflow-hidden">
+          <a href="article.html" class="block cursor-pointer">
+            <img
+              src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=900&h=600&fit=crop&q=80"
+              alt="A warm writing desk with a laptop, coffee, and notebook, bathed in morning light"
+              class="w-full h-64 sm:h-80 lg:h-full object-cover transition-transform duration-500 hover:scale-[1.03]"
+              loading="eager"
+            >
+          </a>
+        </div>
+
+        <!-- Content (40%) -->
+        <div class="lg:col-span-2 flex flex-col justify-center p-6 sm:p-8 lg:p-10">
+          <!-- Category Badge -->
+          <div class="mb-4">
+            <span class="inline-block border-l-[3px] border-ink-cta pl-3 text-xs font-semibold uppercase tracking-widest text-ink-cta">Design</span>
+          </div>
+
+          <!-- Title -->
+          <h1 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-ink leading-tight mb-4">
+            <a href="article.html" class="hover:text-ink-cta transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta focus-visible:ring-offset-2 rounded-sm">
+              The Art of Intentional Design: Why Less Continues to Win
+            </a>
+          </h1>
+
+          <!-- Excerpt -->
+          <p class="text-ink-secondary text-sm sm:text-base leading-relaxed mb-6 line-clamp-3">
+            In an era of overwhelming digital noise, the most impactful products are those that strip away the unnecessary. We explore how leading designers are embracing restraint to craft experiences that truly resonate.
+          </p>
+
+          <!-- Author Row -->
+          <div class="flex items-center gap-3 mb-6">
+            <img
+              src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face&q=80"
+              alt="Maya Torres"
+              class="w-9 h-9 rounded-full object-cover"
+              loading="lazy"
+            >
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-ink-secondary">
+              <span class="font-medium text-ink">Maya Torres</span>
+              <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+              <span>Mar 18, 2026</span>
+              <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+              <span>8 min read</span>
+            </div>
+          </div>
+
+          <!-- Read Article Link -->
+          <a href="article.html" class="inline-flex items-center gap-2 text-sm font-semibold text-ink hover:text-ink-cta transition-colors cursor-pointer group/link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta focus-visible:ring-offset-2 rounded-sm">
+            Read Article
+            <svg class="w-4 h-4 transition-transform duration-200 group-hover/link:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"/>
+              <path d="m12 5 7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========================================== -->
+  <!-- 3. CATEGORY FILTER BAR -->
+  <!-- ========================================== -->
+  <section class="px-5 sm:px-6 lg:px-8 pb-10">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex gap-2 overflow-x-auto hide-scrollbar pb-1" role="tablist" aria-label="Filter articles by category">
+        <button class="category-pill whitespace-nowrap px-5 py-2 text-sm font-medium rounded-full transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta focus-visible:ring-offset-2 bg-ink text-white" role="tab" aria-selected="true" data-category="all">All</button>
+        <button class="category-pill whitespace-nowrap px-5 py-2 text-sm font-medium rounded-full transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta focus-visible:ring-offset-2 bg-white border border-slate-200 text-ink-secondary hover:bg-slate-100" role="tab" aria-selected="false" data-category="design">Design</button>
+        <button class="category-pill whitespace-nowrap px-5 py-2 text-sm font-medium rounded-full transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta focus-visible:ring-offset-2 bg-white border border-slate-200 text-ink-secondary hover:bg-slate-100" role="tab" aria-selected="false" data-category="technology">Technology</button>
+        <button class="category-pill whitespace-nowrap px-5 py-2 text-sm font-medium rounded-full transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta focus-visible:ring-offset-2 bg-white border border-slate-200 text-ink-secondary hover:bg-slate-100" role="tab" aria-selected="false" data-category="culture">Culture</button>
+        <button class="category-pill whitespace-nowrap px-5 py-2 text-sm font-medium rounded-full transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta focus-visible:ring-offset-2 bg-white border border-slate-200 text-ink-secondary hover:bg-slate-100" role="tab" aria-selected="false" data-category="startups">Startups</button>
+        <button class="category-pill whitespace-nowrap px-5 py-2 text-sm font-medium rounded-full transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta focus-visible:ring-offset-2 bg-white border border-slate-200 text-ink-secondary hover:bg-slate-100" role="tab" aria-selected="false" data-category="creativity">Creativity</button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========================================== -->
+  <!-- 4. ARTICLE GRID -->
+  <!-- ========================================== -->
+  <section id="grid" class="px-5 sm:px-6 lg:px-8 pb-16">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+
+        <!-- Article Card 1 -->
+        <article class="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 fade-in-up" data-category="design">
+          <a href="article.html" class="block overflow-hidden aspect-[4/3] cursor-pointer">
+            <img
+              src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&h=450&fit=crop&q=80"
+              alt="Abstract colorful design patterns on a screen"
+              class="w-full h-full object-cover card-img-zoom"
+              loading="lazy"
+            >
+          </a>
+          <div class="p-5 sm:p-6">
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-ink-cta">Design</span>
+            <h2 class="font-serif text-lg sm:text-xl font-bold text-ink mt-2 mb-2 leading-snug">
+              <a href="article.html" class="hover:text-ink-cta transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta focus-visible:ring-offset-2 rounded-sm">
+                Designing for Emotion: The Psychology Behind Great UX
+              </a>
+            </h2>
+            <p class="text-sm text-ink-secondary leading-relaxed line-clamp-2 mb-4">
+              Emotional design goes beyond aesthetics. Learn how top product teams use cognitive psychology to create interfaces that users love and remember.
+            </p>
+            <div class="flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face&q=80" alt="Liam Chen" class="w-7 h-7 rounded-full object-cover" loading="lazy">
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-ink-secondary">
+                <span class="font-medium text-ink">Liam Chen</span>
+                <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+                <span>Mar 16</span>
+                <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+                <span>6 min read</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Article Card 2 -->
+        <article class="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 fade-in-up" data-category="technology">
+          <a href="article.html" class="block overflow-hidden aspect-[4/3] cursor-pointer">
+            <img
+              src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&h=450&fit=crop&q=80"
+              alt="Close-up of a circuit board with intricate electronic pathways"
+              class="w-full h-full object-cover card-img-zoom"
+              loading="lazy"
+            >
+          </a>
+          <div class="p-5 sm:p-6">
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-blue-600">Technology</span>
+            <h2 class="font-serif text-lg sm:text-xl font-bold text-ink mt-2 mb-2 leading-snug">
+              <a href="article.html" class="hover:text-ink-cta transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta focus-visible:ring-offset-2 rounded-sm">
+                Why Rust Is Quietly Replacing C++ in Production
+              </a>
+            </h2>
+            <p class="text-sm text-ink-secondary leading-relaxed line-clamp-2 mb-4">
+              From Discord to Cloudflare, companies are rewriting critical infrastructure in Rust. We investigate the real reasons behind this tectonic shift.
+            </p>
+            <div class="flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=80&h=80&fit=crop&crop=face&q=80" alt="Aisha Patel" class="w-7 h-7 rounded-full object-cover" loading="lazy">
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-ink-secondary">
+                <span class="font-medium text-ink">Aisha Patel</span>
+                <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+                <span>Mar 14</span>
+                <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+                <span>12 min read</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Article Card 3 -->
+        <article class="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 fade-in-up" data-category="culture">
+          <a href="article.html" class="block overflow-hidden aspect-[4/3] cursor-pointer">
+            <img
+              src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&h=450&fit=crop&q=80"
+              alt="A humanoid robot looking to the side in soft light"
+              class="w-full h-full object-cover card-img-zoom"
+              loading="lazy"
+            >
+          </a>
+          <div class="p-5 sm:p-6">
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-amber-600">Culture</span>
+            <h2 class="font-serif text-lg sm:text-xl font-bold text-ink mt-2 mb-2 leading-snug">
+              <a href="article.html" class="hover:text-ink-cta transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta focus-visible:ring-offset-2 rounded-sm">
+                The Rise of AI-Generated Culture and What It Means
+              </a>
+            </h2>
+            <p class="text-sm text-ink-secondary leading-relaxed line-clamp-2 mb-4">
+              As AI-generated art, music, and writing flood the internet, we grapple with fundamental questions about creativity, authorship, and human meaning.
+            </p>
+            <div class="flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&crop=face&q=80" alt="Jordan Blake" class="w-7 h-7 rounded-full object-cover" loading="lazy">
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-ink-secondary">
+                <span class="font-medium text-ink">Jordan Blake</span>
+                <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+                <span>Mar 12</span>
+                <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+                <span>9 min read</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Article Card 4 -->
+        <article class="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 fade-in-up" data-category="startups">
+          <a href="article.html" class="block overflow-hidden aspect-[4/3] cursor-pointer">
+            <img
+              src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=450&fit=crop&q=80"
+              alt="Laptop showing business analytics dashboard with charts"
+              class="w-full h-full object-cover card-img-zoom"
+              loading="lazy"
+            >
+          </a>
+          <div class="p-5 sm:p-6">
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-emerald-600">Startups</span>
+            <h2 class="font-serif text-lg sm:text-xl font-bold text-ink mt-2 mb-2 leading-snug">
+              <a href="article.html" class="hover:text-ink-cta transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta focus-visible:ring-offset-2 rounded-sm">
+                From Garage to IPO: The New Playbook for Technical Founders
+              </a>
+            </h2>
+            <p class="text-sm text-ink-secondary leading-relaxed line-clamp-2 mb-4">
+              The path from side project to public company has fundamentally changed. We unpack the strategies that today's most successful technical founders are using.
+            </p>
+            <div class="flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face&q=80" alt="Sofia Nguyen" class="w-7 h-7 rounded-full object-cover" loading="lazy">
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-ink-secondary">
+                <span class="font-medium text-ink">Sofia Nguyen</span>
+                <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+                <span>Mar 10</span>
+                <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+                <span>15 min read</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Article Card 5 -->
+        <article class="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 fade-in-up" data-category="creativity">
+          <a href="article.html" class="block overflow-hidden aspect-[4/3] cursor-pointer">
+            <img
+              src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=600&h=450&fit=crop&q=80"
+              alt="Bright open coworking space with people collaborating"
+              class="w-full h-full object-cover card-img-zoom"
+              loading="lazy"
+            >
+          </a>
+          <div class="p-5 sm:p-6">
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-violet-600">Creativity</span>
+            <h2 class="font-serif text-lg sm:text-xl font-bold text-ink mt-2 mb-2 leading-snug">
+              <a href="article.html" class="hover:text-ink-cta transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta focus-visible:ring-offset-2 rounded-sm">
+                The Creative's Toolkit: 12 Apps That Changed How We Work
+              </a>
+            </h2>
+            <p class="text-sm text-ink-secondary leading-relaxed line-clamp-2 mb-4">
+              From Figma to Notion, Rive to Arc -- we curate the essential tools that modern creatives use to ideate, design, and ship faster than ever before.
+            </p>
+            <div class="flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face&q=80" alt="Marcus Rivera" class="w-7 h-7 rounded-full object-cover" loading="lazy">
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-ink-secondary">
+                <span class="font-medium text-ink">Marcus Rivera</span>
+                <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+                <span>Mar 8</span>
+                <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+                <span>7 min read</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Article Card 6 -->
+        <article class="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 fade-in-up" data-category="design">
+          <a href="article.html" class="block overflow-hidden aspect-[4/3] cursor-pointer">
+            <img
+              src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=450&fit=crop&q=80"
+              alt="Data visualization dashboard with colorful charts and graphs"
+              class="w-full h-full object-cover card-img-zoom"
+              loading="lazy"
+            >
+          </a>
+          <div class="p-5 sm:p-6">
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-ink-cta">Design</span>
+            <h2 class="font-serif text-lg sm:text-xl font-bold text-ink mt-2 mb-2 leading-snug">
+              <a href="article.html" class="hover:text-ink-cta transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta focus-visible:ring-offset-2 rounded-sm">
+                Data-Informed Design: Moving Beyond Gut Feeling
+              </a>
+            </h2>
+            <p class="text-sm text-ink-secondary leading-relaxed line-clamp-2 mb-4">
+              The best design decisions are backed by data, not opinions. Here's how leading teams balance quantitative insights with creative intuition.
+            </p>
+            <div class="flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&h=80&fit=crop&crop=face&q=80" alt="Elena Vasquez" class="w-7 h-7 rounded-full object-cover" loading="lazy">
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-ink-secondary">
+                <span class="font-medium text-ink">Elena Vasquez</span>
+                <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+                <span>Mar 5</span>
+                <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+                <span>10 min read</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========================================== -->
+  <!-- 5. NEWSLETTER SIGNUP -->
+  <!-- ========================================== -->
+  <section id="newsletter" class="px-5 sm:px-6 lg:px-8 pb-16">
+    <div class="max-w-7xl mx-auto">
+      <div class="bg-gradient-to-r from-ink to-ink-secondary rounded-2xl p-8 sm:p-10 lg:p-14 fade-in-up">
+        <div class="max-w-2xl mx-auto text-center lg:text-left lg:max-w-none lg:flex lg:items-center lg:justify-between lg:gap-12">
+          <!-- Text -->
+          <div class="mb-6 lg:mb-0">
+            <h2 class="font-serif italic text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-3">Stay curious.</h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Join 12,000+ readers getting weekly insights on design, tech, and culture.
+            </p>
+          </div>
+
+          <!-- Form -->
+          <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto lg:min-w-[420px]">
+            <label for="email-input" class="sr-only">Email address</label>
+            <input
+              id="email-input"
+              type="email"
+              placeholder="your@email.com"
+              class="flex-1 px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-ink-cta focus:border-transparent transition-all"
+              required
+            >
+            <button class="px-6 py-3 bg-ink-cta text-white text-sm font-semibold rounded-xl hover:bg-pink-600 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta focus-visible:ring-offset-2 focus-visible:ring-offset-ink whitespace-nowrap">
+              Subscribe
+            </button>
+          </div>
+        </div>
+        <p class="text-slate-400 text-xs mt-4 text-center lg:text-left">
+          No spam. Unsubscribe anytime.
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========================================== -->
+  <!-- 6. LOAD MORE / PAGINATION -->
+  <!-- ========================================== -->
+  <section class="px-5 sm:px-6 lg:px-8 pb-20">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-4">
+      <button id="load-more-btn" class="inline-flex items-center gap-2 px-8 py-3 border-2 border-ink text-ink text-sm font-semibold rounded-xl hover:bg-ink hover:text-white transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta focus-visible:ring-offset-2">
+        Load More Stories
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14"/>
+          <path d="m19 12-7 7-7-7"/>
+        </svg>
+      </button>
+    </div>
+    <div class="max-w-7xl mx-auto flex items-center justify-between mt-6">
+      <button class="inline-flex items-center gap-1.5 text-sm font-medium text-ink-secondary hover:text-ink transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta focus-visible:ring-offset-2 rounded-sm opacity-40 pointer-events-none" disabled aria-disabled="true">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m15 18-6-6 6-6"/>
+        </svg>
+        Newer posts
+      </button>
+      <button class="inline-flex items-center gap-1.5 text-sm font-medium text-ink-secondary hover:text-ink transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta focus-visible:ring-offset-2 rounded-sm">
+        Older posts
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m9 18 6-6-6-6"/>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+
+  <!-- ========================================== -->
+  <!-- 7. FOOTER -->
+  <!-- ========================================== -->
+  <footer id="footer" class="bg-ink text-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-14 lg:py-16">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
+
+        <!-- Column 1: Brand -->
+        <div class="sm:col-span-2 lg:col-span-1">
+          <a href="blog.html" class="flex items-center gap-2 mb-4 cursor-pointer group" aria-label="Inkwell home">
+            <svg class="w-5 h-5 text-ink-cta transition-transform duration-300 group-hover:rotate-[-12deg]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>
+              <path d="M15 5l4 4"/>
+            </svg>
+            <span class="font-serif italic text-lg font-semibold">Inkwell</span>
+          </a>
+          <p class="text-slate-400 text-sm leading-relaxed mb-6 max-w-xs">
+            Stories at the intersection of design, technology, and culture.
+          </p>
+          <!-- Social Icons -->
+          <div class="flex items-center gap-4">
+            <a href="#" class="text-slate-400 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta rounded-sm" aria-label="Follow on X (Twitter)">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </a>
+            <a href="#" class="text-slate-400 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta rounded-sm" aria-label="Follow on LinkedIn">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+              </svg>
+            </a>
+            <a href="#" class="text-slate-400 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta rounded-sm" aria-label="RSS Feed">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 11a9 9 0 0 1 9 9"/>
+                <path d="M4 4a16 16 0 0 1 16 16"/>
+                <circle cx="5" cy="19" r="1"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 2: Explore -->
+        <div>
+          <h3 class="text-sm font-semibold uppercase tracking-widest text-slate-300 mb-4">Explore</h3>
+          <ul class="space-y-2.5">
+            <li><a href="#stories" class="text-sm text-slate-400 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta rounded-sm">Stories</a></li>
+            <li><a href="#grid" class="text-sm text-slate-400 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta rounded-sm">Design</a></li>
+            <li><a href="#grid" class="text-sm text-slate-400 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta rounded-sm">Technology</a></li>
+            <li><a href="#grid" class="text-sm text-slate-400 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta rounded-sm">Culture</a></li>
+            <li><a href="#grid" class="text-sm text-slate-400 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta rounded-sm">Startups</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Company -->
+        <div>
+          <h3 class="text-sm font-semibold uppercase tracking-widest text-slate-300 mb-4">Company</h3>
+          <ul class="space-y-2.5">
+            <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta rounded-sm">About</a></li>
+            <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta rounded-sm">Careers</a></li>
+            <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta rounded-sm">Advertise</a></li>
+            <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta rounded-sm">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Legal -->
+        <div>
+          <h3 class="text-sm font-semibold uppercase tracking-widest text-slate-300 mb-4">Legal</h3>
+          <ul class="space-y-2.5">
+            <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta rounded-sm">Privacy Policy</a></li>
+            <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta rounded-sm">Terms of Service</a></li>
+            <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta rounded-sm">Cookie Policy</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="border-t border-white/10 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <p class="text-xs text-slate-500">&copy; 2026 Inkwell. All rights reserved.</p>
+        <p class="text-xs text-slate-500">Built with care</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ========================================== -->
+  <!-- SCROLL-TO-TOP BUTTON -->
+  <!-- ========================================== -->
+  <button
+    id="scroll-top-btn"
+    class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-ink text-white shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 hover:bg-ink-cta cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-cta focus-visible:ring-offset-2"
+    aria-label="Scroll to top"
+  >
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m18 15-6-6-6 6"/>
+    </svg>
+  </button>
+
+
+  <!-- ========================================== -->
+  <!-- JAVASCRIPT -->
+  <!-- ========================================== -->
+  <script>
+    (function() {
+      'use strict';
+
+      // ---- Mobile Menu Toggle ----
+      const menuToggle = document.getElementById('menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      if (menuToggle && mobileMenu) {
+        menuToggle.addEventListener('click', function() {
+          const isOpen = !mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden');
+          iconOpen.classList.toggle('hidden');
+          iconClose.classList.toggle('hidden');
+          menuToggle.setAttribute('aria-expanded', !isOpen);
+        });
+
+        // Close menu when a link inside is clicked
+        mobileMenu.querySelectorAll('a').forEach(function(link) {
+          link.addEventListener('click', function() {
+            mobileMenu.classList.add('hidden');
+            iconOpen.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+            menuToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+
+      // ---- Category Filter ----
+      const pills = document.querySelectorAll('.category-pill');
+      const articles = document.querySelectorAll('#grid article[data-category]');
+
+      pills.forEach(function(pill) {
+        pill.addEventListener('click', function() {
+          // Update active state
+          pills.forEach(function(p) {
+            p.classList.remove('bg-ink', 'text-white');
+            p.classList.add('bg-white', 'border', 'border-slate-200', 'text-ink-secondary', 'hover:bg-slate-100');
+            p.setAttribute('aria-selected', 'false');
+          });
+          pill.classList.remove('bg-white', 'border', 'border-slate-200', 'text-ink-secondary', 'hover:bg-slate-100');
+          pill.classList.add('bg-ink', 'text-white');
+          pill.setAttribute('aria-selected', 'true');
+
+          const category = pill.getAttribute('data-category');
+
+          // Filter articles
+          articles.forEach(function(article) {
+            if (category === 'all' || article.getAttribute('data-category') === category) {
+              article.style.display = '';
+              // Re-trigger fade animation
+              article.classList.remove('visible');
+              requestAnimationFrame(function() {
+                requestAnimationFrame(function() {
+                  article.classList.add('visible');
+                });
+              });
+            } else {
+              article.style.display = 'none';
+            }
+          });
+        });
+      });
+
+
+      // ---- Scroll-to-Top Button ----
+      const scrollTopBtn = document.getElementById('scroll-top-btn');
+
+      if (scrollTopBtn) {
+        window.addEventListener('scroll', function() {
+          if (window.scrollY > 500) {
+            scrollTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+            scrollTopBtn.classList.add('opacity-100', 'pointer-events-auto');
+          } else {
+            scrollTopBtn.classList.remove('opacity-100', 'pointer-events-auto');
+            scrollTopBtn.classList.add('opacity-0', 'pointer-events-none');
+          }
+        }, { passive: true });
+
+        scrollTopBtn.addEventListener('click', function() {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+
+      // ---- Intersection Observer for Fade-In Animations ----
+      var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!prefersReducedMotion) {
+        var fadeElements = document.querySelectorAll('.fade-in-up');
+
+        var observerOptions = {
+          root: null,
+          rootMargin: '0px 0px -60px 0px',
+          threshold: 0.1
+        };
+
+        var observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry, index) {
+            if (entry.isIntersecting) {
+              // Stagger animation for grid cards
+              var delay = 0;
+              var parent = entry.target.closest('.grid');
+              if (parent) {
+                var siblings = Array.from(parent.querySelectorAll('.fade-in-up'));
+                var idx = siblings.indexOf(entry.target);
+                delay = idx * 100;
+              }
+
+              setTimeout(function() {
+                entry.target.classList.add('visible');
+              }, delay);
+
+              observer.unobserve(entry.target);
+            }
+          });
+        }, observerOptions);
+
+        fadeElements.forEach(function(el) {
+          observer.observe(el);
+        });
+      } else {
+        // If reduced motion, make everything visible immediately
+        document.querySelectorAll('.fade-in-up').forEach(function(el) {
+          el.classList.add('visible');
+        });
+      }
+
+
+      // ---- Load More Button (demo behavior) ----
+      var loadMoreBtn = document.getElementById('load-more-btn');
+      if (loadMoreBtn) {
+        loadMoreBtn.addEventListener('click', function() {
+          loadMoreBtn.textContent = 'No more stories';
+          loadMoreBtn.disabled = true;
+          loadMoreBtn.classList.add('opacity-50', 'cursor-default');
+          loadMoreBtn.classList.remove('cursor-pointer', 'hover:bg-ink', 'hover:text-white');
+        });
+      }
+
+    })();
+  </script>
+
+</body>
+</html>

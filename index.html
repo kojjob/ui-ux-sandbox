@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Streamline your workflow with Pulse — the all-in-one SaaS platform trusted by 10,000+ teams worldwide. Start your free trial today.">
+  <meta name="theme-color" content="#0EA5E9">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Pulse — The Modern Workflow Platform">
+  <meta property="og:description" content="Streamline your workflow with Pulse — trusted by 10,000+ teams worldwide.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/og-image.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pulse — The Modern Workflow Platform">
+  <meta name="twitter:description" content="Streamline your workflow with Pulse — trusted by 10,000+ teams worldwide.">
+
+  <title>Pulse — The Modern Workflow Platform</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%230EA5E9'/><path d='M10 16 L14 20 L22 12' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+
+  <!-- Google Fonts: DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            primary: { 50: '#F0F9FF', 100: '#E0F2FE', 200: '#BAE6FD', 300: '#7DD3FC', 400: '#38BDF8', 500: '#0EA5E9', 600: '#0284C7', 700: '#0369A1', 800: '#075985', 900: '#0C4A6E' },
+            cta: { 400: '#FB923C', 500: '#F97316', 600: '#EA580C', 700: '#C2410C' },
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    /* Scroll-triggered animations */
+    .fade-up { opacity: 0; transform: translateY(32px); transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-in { opacity: 0; transition: opacity 0.6s ease; }
+    .fade-in.visible { opacity: 1; }
+    .slide-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .slide-left.visible { opacity: 1; transform: translateX(0); }
+    .slide-right { opacity: 0; transform: translateX(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .slide-right.visible { opacity: 1; transform: translateX(0); }
+    .scale-in { opacity: 0; transform: scale(0.9); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .scale-in.visible { opacity: 1; transform: scale(1); }
+
+    /* Stagger children */
+    .stagger > *:nth-child(1) { transition-delay: 0ms; }
+    .stagger > *:nth-child(2) { transition-delay: 100ms; }
+    .stagger > *:nth-child(3) { transition-delay: 200ms; }
+    .stagger > *:nth-child(4) { transition-delay: 300ms; }
+    .stagger > *:nth-child(5) { transition-delay: 400ms; }
+    .stagger > *:nth-child(6) { transition-delay: 500ms; }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up, .fade-in, .slide-left, .slide-right, .scale-in { transition: none; opacity: 1; transform: none; }
+      .stagger > * { transition-delay: 0ms !important; }
+    }
+
+    /* Gradient text */
+    .gradient-text { background: linear-gradient(135deg, #0EA5E9, #38BDF8, #0EA5E9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+    /* Glow effect on CTA */
+    .cta-glow { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.4); animation: glow-pulse 2.5s ease-in-out infinite; }
+    @keyframes glow-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.4); } 50% { box-shadow: 0 0 24px 4px rgba(249, 115, 22, 0.15); } }
+
+    @media (prefers-reduced-motion: reduce) { .cta-glow { animation: none; } }
+
+    /* Floating navbar blur */
+    .nav-blur { backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #F0F9FF; }
+    ::-webkit-scrollbar-thumb { background: #BAE6FD; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #0EA5E9; }
+  </style>
+</head>
+
+<body class="bg-primary-50 text-primary-900 font-sans antialiased">
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- NAVIGATION — Floating, sticky, responsive  -->
+  <!-- ═══════════════════════════════════════════ -->
+  <header class="fixed top-4 left-4 right-4 z-50 nav-blur bg-white/80 border border-primary-200/60 rounded-2xl shadow-lg shadow-primary-500/5 transition-all duration-300" id="navbar">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between" aria-label="Main navigation">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2 cursor-pointer group" aria-label="Pulse home">
+        <svg class="w-8 h-8 text-primary-500 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="14" fill="currentColor"/>
+          <path d="M10 16 L14 20 L22 12" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="text-xl font-bold text-primary-900">Pulse</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#features" class="text-sm font-medium text-primary-700 hover:text-primary-500 transition-colors duration-200 cursor-pointer">Features</a>
+        <a href="#how-it-works" class="text-sm font-medium text-primary-700 hover:text-primary-500 transition-colors duration-200 cursor-pointer">How It Works</a>
+        <a href="#testimonials" class="text-sm font-medium text-primary-700 hover:text-primary-500 transition-colors duration-200 cursor-pointer">Testimonials</a>
+        <a href="#pricing" class="text-sm font-medium text-primary-700 hover:text-primary-500 transition-colors duration-200 cursor-pointer">Pricing</a>
+      </div>
+
+      <!-- CTA Buttons -->
+      <div class="hidden md:flex items-center gap-3">
+        <a href="#pricing" class="text-sm font-medium text-primary-700 hover:text-primary-500 transition-colors duration-200 cursor-pointer px-4 py-2">Log in</a>
+        <a href="#pricing" class="text-sm font-semibold text-white bg-primary-500 hover:bg-primary-600 px-5 py-2.5 rounded-xl transition-colors duration-200 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2">Start Free Trial</a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button class="md:hidden p-2 rounded-lg hover:bg-primary-100 transition-colors duration-200 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary-500" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+        <svg class="w-6 h-6 text-primary-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="md:hidden hidden border-t border-primary-100 px-4 pb-4 pt-2" id="mobile-menu">
+      <div class="flex flex-col gap-1">
+        <a href="#features" class="mobile-link text-sm font-medium text-primary-700 hover:bg-primary-100 px-4 py-3 rounded-lg transition-colors duration-200 cursor-pointer">Features</a>
+        <a href="#how-it-works" class="mobile-link text-sm font-medium text-primary-700 hover:bg-primary-100 px-4 py-3 rounded-lg transition-colors duration-200 cursor-pointer">How It Works</a>
+        <a href="#testimonials" class="mobile-link text-sm font-medium text-primary-700 hover:bg-primary-100 px-4 py-3 rounded-lg transition-colors duration-200 cursor-pointer">Testimonials</a>
+        <a href="#pricing" class="mobile-link text-sm font-medium text-primary-700 hover:bg-primary-100 px-4 py-3 rounded-lg transition-colors duration-200 cursor-pointer">Pricing</a>
+        <div class="flex flex-col gap-2 mt-2 pt-2 border-t border-primary-100">
+          <a href="#pricing" class="text-sm font-medium text-primary-700 text-center px-4 py-3 rounded-lg hover:bg-primary-100 transition-colors duration-200 cursor-pointer">Log in</a>
+          <a href="#pricing" class="text-sm font-semibold text-white bg-primary-500 hover:bg-primary-600 text-center px-4 py-3 rounded-xl transition-colors duration-200 cursor-pointer">Start Free Trial</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- HERO SECTION                                -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 overflow-hidden" id="hero">
+    <!-- Background decoration -->
+    <div class="absolute inset-0 -z-10">
+      <div class="absolute top-20 left-1/4 w-96 h-96 bg-primary-300/20 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-10 right-1/4 w-80 h-80 bg-primary-400/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <!-- Badge -->
+        <div class="fade-up inline-flex items-center gap-2 px-4 py-1.5 bg-primary-100 border border-primary-200 rounded-full text-sm font-medium text-primary-700 mb-8">
+          <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+          Now in 2.0 — Rebuilt from the ground up
+        </div>
+
+        <!-- Headline -->
+        <h1 class="fade-up text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1] mb-6">
+          Ship faster.<br>
+          <span class="gradient-text">Collaborate smarter.</span>
+        </h1>
+
+        <!-- Subheadline -->
+        <p class="fade-up text-lg sm:text-xl text-primary-700/80 max-w-2xl mx-auto mb-10 leading-relaxed">
+          Pulse unifies your team's workflow — from planning to deployment — in one intuitive platform.
+          No more context switching between 5 different tools.
+        </p>
+
+        <!-- CTA Group -->
+        <div class="fade-up flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+          <a href="#pricing" class="cta-glow w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-cta-500 hover:bg-cta-600 text-white font-semibold text-lg rounded-2xl transition-colors duration-200 cursor-pointer focus-visible:ring-2 focus-visible:ring-cta-500 focus-visible:ring-offset-2 shadow-lg shadow-cta-500/25">
+            Start Free — No Card Required
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </a>
+          <a href="#how-it-works" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/60 hover:bg-white border border-primary-200 text-primary-700 font-semibold text-lg rounded-2xl transition-colors duration-200 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Watch Demo
+          </a>
+        </div>
+
+        <!-- Social Proof Strip -->
+        <div class="fade-up flex flex-col items-center gap-3">
+          <div class="flex -space-x-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary-400 to-primary-600 border-2 border-white flex items-center justify-center text-white text-xs font-bold">JK</div>
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 border-2 border-white flex items-center justify-center text-white text-xs font-bold">AR</div>
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-violet-400 to-violet-600 border-2 border-white flex items-center justify-center text-white text-xs font-bold">SM</div>
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 border-2 border-white flex items-center justify-center text-white text-xs font-bold">LW</div>
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-rose-400 to-rose-600 border-2 border-white flex items-center justify-center text-white text-xs font-bold">+</div>
+          </div>
+          <p class="text-sm text-primary-600">
+            Trusted by <span class="font-bold text-primary-900">10,247</span> teams worldwide
+          </p>
+        </div>
+      </div>
+
+      <!-- Hero Image / Product Preview -->
+      <div class="fade-up mt-16 max-w-5xl mx-auto">
+        <div class="relative rounded-2xl border border-primary-200/60 bg-white/60 shadow-2xl shadow-primary-500/10 overflow-hidden">
+          <!-- Browser chrome -->
+          <div class="flex items-center gap-2 px-4 py-3 bg-white/80 border-b border-primary-100">
+            <div class="flex gap-1.5">
+              <div class="w-3 h-3 rounded-full bg-red-400"></div>
+              <div class="w-3 h-3 rounded-full bg-amber-400"></div>
+              <div class="w-3 h-3 rounded-full bg-green-400"></div>
+            </div>
+            <div class="flex-1 mx-4">
+              <div class="w-full max-w-md mx-auto h-7 bg-primary-50 rounded-lg flex items-center justify-center text-xs text-primary-400 font-mono">app.getpulse.io/dashboard</div>
+            </div>
+          </div>
+          <!-- Dashboard mockup -->
+          <div class="p-6 sm:p-8 bg-gradient-to-br from-white to-primary-50/50">
+            <div class="grid grid-cols-3 gap-4 mb-6">
+              <div class="bg-white rounded-xl p-4 border border-primary-100 shadow-sm">
+                <p class="text-xs text-primary-500 font-medium mb-1">Active Projects</p>
+                <p class="text-2xl font-bold text-primary-900">24</p>
+                <p class="text-xs text-emerald-600 font-medium mt-1">+12% this month</p>
+              </div>
+              <div class="bg-white rounded-xl p-4 border border-primary-100 shadow-sm">
+                <p class="text-xs text-primary-500 font-medium mb-1">Tasks Completed</p>
+                <p class="text-2xl font-bold text-primary-900">1,847</p>
+                <p class="text-xs text-emerald-600 font-medium mt-1">+28% this month</p>
+              </div>
+              <div class="bg-white rounded-xl p-4 border border-primary-100 shadow-sm">
+                <p class="text-xs text-primary-500 font-medium mb-1">Team Velocity</p>
+                <p class="text-2xl font-bold text-primary-900">94<span class="text-sm font-normal text-primary-400">pts</span></p>
+                <p class="text-xs text-emerald-600 font-medium mt-1">+8% this sprint</p>
+              </div>
+            </div>
+            <div class="h-40 bg-gradient-to-r from-primary-100/50 via-primary-200/30 to-primary-100/50 rounded-xl flex items-end px-4 pb-4 gap-2">
+              <div class="flex-1 bg-primary-300/60 rounded-t-md" style="height:30%"></div>
+              <div class="flex-1 bg-primary-400/60 rounded-t-md" style="height:55%"></div>
+              <div class="flex-1 bg-primary-300/60 rounded-t-md" style="height:42%"></div>
+              <div class="flex-1 bg-primary-500/60 rounded-t-md" style="height:75%"></div>
+              <div class="flex-1 bg-primary-400/60 rounded-t-md" style="height:60%"></div>
+              <div class="flex-1 bg-primary-500/70 rounded-t-md" style="height:82%"></div>
+              <div class="flex-1 bg-primary-600/70 rounded-t-md" style="height:90%"></div>
+              <div class="flex-1 bg-primary-400/60 rounded-t-md" style="height:68%"></div>
+              <div class="flex-1 bg-primary-300/60 rounded-t-md" style="height:50%"></div>
+              <div class="flex-1 bg-primary-500/60 rounded-t-md" style="height:78%"></div>
+              <div class="flex-1 bg-primary-600/80 rounded-t-md" style="height:95%"></div>
+              <div class="flex-1 bg-primary-500/70 rounded-t-md" style="height:88%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- LOGO BAR — Social proof                     -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="py-12 border-y border-primary-100 bg-white/40" aria-label="Trusted by leading companies">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-center text-sm font-medium text-primary-400 mb-8 uppercase tracking-widest">Trusted by teams at</p>
+      <div class="flex flex-wrap items-center justify-center gap-x-12 gap-y-6 stagger">
+        <div class="fade-in text-2xl font-bold text-primary-300 hover:text-primary-500 transition-colors duration-300 cursor-default select-none">Vercel</div>
+        <div class="fade-in text-2xl font-bold text-primary-300 hover:text-primary-500 transition-colors duration-300 cursor-default select-none">Stripe</div>
+        <div class="fade-in text-2xl font-bold text-primary-300 hover:text-primary-500 transition-colors duration-300 cursor-default select-none">Linear</div>
+        <div class="fade-in text-2xl font-bold text-primary-300 hover:text-primary-500 transition-colors duration-300 cursor-default select-none">Notion</div>
+        <div class="fade-in text-2xl font-bold text-primary-300 hover:text-primary-500 transition-colors duration-300 cursor-default select-none">Figma</div>
+        <div class="fade-in text-2xl font-bold text-primary-300 hover:text-primary-500 transition-colors duration-300 cursor-default select-none">Supabase</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- PROBLEM → SOLUTION                          -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="py-20 sm:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-16">
+        <h2 class="fade-up text-3xl sm:text-4xl font-bold mb-6">Your tools are slowing you down</h2>
+        <p class="fade-up text-lg text-primary-600 leading-relaxed">
+          The average team juggles 5+ tools for project management alone. That's 5 logins, 5 notification streams,
+          and 5 sources of fragmented context. <span class="font-semibold text-primary-900">Pulse consolidates everything.</span>
+        </p>
+      </div>
+
+      <!-- Stats counter -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto stagger">
+        <div class="fade-up text-center p-6 bg-white/80 rounded-2xl border border-primary-100 shadow-sm">
+          <p class="text-3xl sm:text-4xl font-bold text-primary-500 counter" data-target="73">0</p>
+          <p class="text-sm text-primary-600 mt-1 font-medium">% less context switching</p>
+        </div>
+        <div class="fade-up text-center p-6 bg-white/80 rounded-2xl border border-primary-100 shadow-sm">
+          <p class="text-3xl sm:text-4xl font-bold text-primary-500 counter" data-target="40">0</p>
+          <p class="text-sm text-primary-600 mt-1 font-medium">% faster delivery</p>
+        </div>
+        <div class="fade-up text-center p-6 bg-white/80 rounded-2xl border border-primary-100 shadow-sm">
+          <p class="text-3xl sm:text-4xl font-bold text-primary-500 counter" data-target="10">0</p>
+          <p class="text-sm text-primary-600 mt-1 font-medium">hrs saved per week</p>
+        </div>
+        <div class="fade-up text-center p-6 bg-white/80 rounded-2xl border border-primary-100 shadow-sm">
+          <p class="text-3xl sm:text-4xl font-bold text-primary-500 counter" data-target="99">0</p>
+          <p class="text-sm text-primary-600 mt-1 font-medium">.9% uptime SLA</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- FEATURES                                    -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="py-20 sm:py-28 bg-white/40" id="features">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-16">
+        <p class="fade-up text-sm font-semibold text-primary-500 uppercase tracking-widest mb-4">Features</p>
+        <h2 class="fade-up text-3xl sm:text-4xl font-bold mb-6">Everything your team needs</h2>
+        <p class="fade-up text-lg text-primary-600 leading-relaxed">
+          Built for modern teams who demand speed, clarity, and control over their workflow.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 stagger">
+        <!-- Feature 1 -->
+        <div class="fade-up group bg-white rounded-2xl p-8 border border-primary-100 shadow-sm hover:shadow-lg hover:border-primary-200 transition-all duration-300 cursor-pointer">
+          <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center mb-5 group-hover:bg-primary-500 transition-colors duration-300">
+            <svg class="w-6 h-6 text-primary-500 group-hover:text-white transition-colors duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2">Unified Dashboard</h3>
+          <p class="text-primary-600 text-sm leading-relaxed">See every project, task, and team member in one real-time view. No more switching tabs to find what matters.</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="fade-up group bg-white rounded-2xl p-8 border border-primary-100 shadow-sm hover:shadow-lg hover:border-primary-200 transition-all duration-300 cursor-pointer">
+          <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center mb-5 group-hover:bg-primary-500 transition-colors duration-300">
+            <svg class="w-6 h-6 text-primary-500 group-hover:text-white transition-colors duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2">Smart Analytics</h3>
+          <p class="text-primary-600 text-sm leading-relaxed">AI-powered insights surface bottlenecks before they become blockers. Know your team's velocity, capacity, and trends.</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="fade-up group bg-white rounded-2xl p-8 border border-primary-100 shadow-sm hover:shadow-lg hover:border-primary-200 transition-all duration-300 cursor-pointer">
+          <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center mb-5 group-hover:bg-primary-500 transition-colors duration-300">
+            <svg class="w-6 h-6 text-primary-500 group-hover:text-white transition-colors duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2">Team Collaboration</h3>
+          <p class="text-primary-600 text-sm leading-relaxed">Real-time editing, threaded comments, and @mentions. Your team stays aligned without the meetings that could've been emails.</p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="fade-up group bg-white rounded-2xl p-8 border border-primary-100 shadow-sm hover:shadow-lg hover:border-primary-200 transition-all duration-300 cursor-pointer">
+          <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center mb-5 group-hover:bg-primary-500 transition-colors duration-300">
+            <svg class="w-6 h-6 text-primary-500 group-hover:text-white transition-colors duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2">Enterprise Security</h3>
+          <p class="text-primary-600 text-sm leading-relaxed">SOC 2 Type II certified. SSO, RBAC, audit logs, and encryption at rest. Your data is safer here than anywhere else.</p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="fade-up group bg-white rounded-2xl p-8 border border-primary-100 shadow-sm hover:shadow-lg hover:border-primary-200 transition-all duration-300 cursor-pointer">
+          <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center mb-5 group-hover:bg-primary-500 transition-colors duration-300">
+            <svg class="w-6 h-6 text-primary-500 group-hover:text-white transition-colors duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2">Powerful Automations</h3>
+          <p class="text-primary-600 text-sm leading-relaxed">Build custom workflows with our visual automation builder. If-this-then-that for your entire product development lifecycle.</p>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="fade-up group bg-white rounded-2xl p-8 border border-primary-100 shadow-sm hover:shadow-lg hover:border-primary-200 transition-all duration-300 cursor-pointer">
+          <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center mb-5 group-hover:bg-primary-500 transition-colors duration-300">
+            <svg class="w-6 h-6 text-primary-500 group-hover:text-white transition-colors duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 16.875h3.375m0 0h3.375m-3.375 0V13.5m0 3.375v3.375M6 10.5h2.25a2.25 2.25 0 002.25-2.25V6a2.25 2.25 0 00-2.25-2.25H6A2.25 2.25 0 003.75 6v2.25A2.25 2.25 0 006 10.5zm0 9.75h2.25A2.25 2.25 0 0010.5 18v-2.25a2.25 2.25 0 00-2.25-2.25H6a2.25 2.25 0 00-2.25 2.25V18A2.25 2.25 0 006 20.25zm9.75-9.75H18a2.25 2.25 0 002.25-2.25V6A2.25 2.25 0 0018 3.75h-2.25A2.25 2.25 0 0013.5 6v2.25a2.25 2.25 0 002.25 2.25z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2">200+ Integrations</h3>
+          <p class="text-primary-600 text-sm leading-relaxed">Connect with GitHub, Slack, Figma, Jira, and 200+ tools your team already uses. Two-click setup, zero config headaches.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- HOW IT WORKS                                -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="py-20 sm:py-28" id="how-it-works">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-16">
+        <p class="fade-up text-sm font-semibold text-primary-500 uppercase tracking-widest mb-4">How It Works</p>
+        <h2 class="fade-up text-3xl sm:text-4xl font-bold mb-6">Up and running in 3 minutes</h2>
+        <p class="fade-up text-lg text-primary-600 leading-relaxed">No onboarding calls. No configuration wizards. Just connect and go.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto stagger">
+        <!-- Step 1 -->
+        <div class="fade-up relative text-center">
+          <div class="w-16 h-16 mx-auto bg-primary-500 text-white rounded-2xl flex items-center justify-center text-2xl font-bold mb-6 shadow-lg shadow-primary-500/25">1</div>
+          <h3 class="text-lg font-bold mb-3">Connect your tools</h3>
+          <p class="text-primary-600 text-sm leading-relaxed">Link your existing stack with OAuth. GitHub, Slack, Figma — all connected in seconds.</p>
+          <!-- Connector line -->
+          <div class="hidden md:block absolute top-8 left-[calc(50%+48px)] w-[calc(100%-96px)] h-0.5 bg-primary-200"></div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="fade-up relative text-center">
+          <div class="w-16 h-16 mx-auto bg-primary-500 text-white rounded-2xl flex items-center justify-center text-2xl font-bold mb-6 shadow-lg shadow-primary-500/25">2</div>
+          <h3 class="text-lg font-bold mb-3">Import or start fresh</h3>
+          <p class="text-primary-600 text-sm leading-relaxed">Auto-import projects from Jira, Asana, or Trello. Or start with one of our battle-tested templates.</p>
+          <div class="hidden md:block absolute top-8 left-[calc(50%+48px)] w-[calc(100%-96px)] h-0.5 bg-primary-200"></div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="fade-up text-center">
+          <div class="w-16 h-16 mx-auto bg-cta-500 text-white rounded-2xl flex items-center justify-center text-2xl font-bold mb-6 shadow-lg shadow-cta-500/25">3</div>
+          <h3 class="text-lg font-bold mb-3">Ship with confidence</h3>
+          <p class="text-primary-600 text-sm leading-relaxed">Your team is aligned, your data is centralized, and your velocity is measurable. Start shipping.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- TESTIMONIALS                                -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="py-20 sm:py-28 bg-primary-900" id="testimonials">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-16">
+        <p class="fade-up text-sm font-semibold text-primary-400 uppercase tracking-widest mb-4">Testimonials</p>
+        <h2 class="fade-up text-3xl sm:text-4xl font-bold text-white mb-6">Loved by engineering teams</h2>
+        <p class="fade-up text-lg text-primary-300 leading-relaxed">Don't take our word for it. Here's what leaders from high-performing teams have to say.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 stagger">
+        <!-- Testimonial 1 -->
+        <div class="fade-up bg-primary-800/50 border border-primary-700/50 rounded-2xl p-8 hover:border-primary-600/50 transition-colors duration-300">
+          <div class="flex gap-1 mb-4">
+            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <blockquote class="text-white/90 text-sm leading-relaxed mb-6">"We replaced Jira, Linear, and Notion with Pulse. Our sprint velocity went up 40% in the first month. The unified view alone was worth the switch."</blockquote>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary-400 to-primary-600 flex items-center justify-center text-white text-xs font-bold">SH</div>
+            <div>
+              <p class="text-white font-semibold text-sm">Sarah Huang</p>
+              <p class="text-primary-400 text-xs">VP Engineering, ScaleAI</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="fade-up bg-primary-800/50 border border-primary-700/50 rounded-2xl p-8 hover:border-primary-600/50 transition-colors duration-300">
+          <div class="flex gap-1 mb-4">
+            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <blockquote class="text-white/90 text-sm leading-relaxed mb-6">"The analytics alone justify the price. We finally have visibility into what's actually slowing us down — and it's never what we expected."</blockquote>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center text-white text-xs font-bold">MR</div>
+            <div>
+              <p class="text-white font-semibold text-sm">Marcus Rivera</p>
+              <p class="text-primary-400 text-xs">CTO, Amplitude</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="fade-up bg-primary-800/50 border border-primary-700/50 rounded-2xl p-8 hover:border-primary-600/50 transition-colors duration-300">
+          <div class="flex gap-1 mb-4">
+            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <blockquote class="text-white/90 text-sm leading-relaxed mb-6">"I was skeptical about another project tool. But Pulse's automation builder saved our ops team 15 hours a week. It basically pays for itself."</blockquote>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-violet-400 to-violet-600 flex items-center justify-center text-white text-xs font-bold">AL</div>
+            <div>
+              <p class="text-white font-semibold text-sm">Ayesha Lee</p>
+              <p class="text-primary-400 text-xs">Head of Product, Loom</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- PRICING                                     -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="py-20 sm:py-28" id="pricing">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-16">
+        <p class="fade-up text-sm font-semibold text-primary-500 uppercase tracking-widest mb-4">Pricing</p>
+        <h2 class="fade-up text-3xl sm:text-4xl font-bold mb-6">Simple, transparent pricing</h2>
+        <p class="fade-up text-lg text-primary-600 leading-relaxed">Start free. Upgrade when you're ready. No surprises, no hidden fees.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto items-start stagger">
+        <!-- Free -->
+        <div class="fade-up bg-white rounded-2xl p-8 border border-primary-100 shadow-sm hover:shadow-lg transition-shadow duration-300">
+          <h3 class="text-lg font-bold mb-1">Starter</h3>
+          <p class="text-sm text-primary-500 mb-6">For small teams getting started</p>
+          <div class="flex items-baseline gap-1 mb-8">
+            <span class="text-4xl font-bold">$0</span>
+            <span class="text-primary-500 text-sm">/month</span>
+          </div>
+          <ul class="space-y-3 mb-8" role="list">
+            <li class="flex items-start gap-3 text-sm text-primary-700">
+              <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+              Up to 5 team members
+            </li>
+            <li class="flex items-start gap-3 text-sm text-primary-700">
+              <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+              3 active projects
+            </li>
+            <li class="flex items-start gap-3 text-sm text-primary-700">
+              <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+              Basic analytics
+            </li>
+            <li class="flex items-start gap-3 text-sm text-primary-700">
+              <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+              Community support
+            </li>
+          </ul>
+          <a href="#" class="block text-center w-full py-3 px-6 rounded-xl border border-primary-200 text-primary-700 font-semibold hover:bg-primary-50 transition-colors duration-200 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2">Get Started</a>
+        </div>
+
+        <!-- Pro (Popular) -->
+        <div class="fade-up relative bg-white rounded-2xl p-8 border-2 border-primary-500 shadow-xl shadow-primary-500/10 scale-[1.02]">
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary-500 text-white text-xs font-bold px-4 py-1 rounded-full">Most Popular</div>
+          <h3 class="text-lg font-bold mb-1">Pro</h3>
+          <p class="text-sm text-primary-500 mb-6">For growing teams that move fast</p>
+          <div class="flex items-baseline gap-1 mb-8">
+            <span class="text-4xl font-bold">$12</span>
+            <span class="text-primary-500 text-sm">/user/month</span>
+          </div>
+          <ul class="space-y-3 mb-8" role="list">
+            <li class="flex items-start gap-3 text-sm text-primary-700">
+              <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+              Unlimited team members
+            </li>
+            <li class="flex items-start gap-3 text-sm text-primary-700">
+              <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+              Unlimited projects
+            </li>
+            <li class="flex items-start gap-3 text-sm text-primary-700">
+              <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+              Advanced analytics & AI insights
+            </li>
+            <li class="flex items-start gap-3 text-sm text-primary-700">
+              <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+              100+ integrations
+            </li>
+            <li class="flex items-start gap-3 text-sm text-primary-700">
+              <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+              Priority email support
+            </li>
+          </ul>
+          <a href="#" class="cta-glow block text-center w-full py-3 px-6 rounded-xl bg-cta-500 hover:bg-cta-600 text-white font-semibold transition-colors duration-200 cursor-pointer focus-visible:ring-2 focus-visible:ring-cta-500 focus-visible:ring-offset-2 shadow-lg shadow-cta-500/25">Start Free Trial</a>
+        </div>
+
+        <!-- Enterprise -->
+        <div class="fade-up bg-white rounded-2xl p-8 border border-primary-100 shadow-sm hover:shadow-lg transition-shadow duration-300">
+          <h3 class="text-lg font-bold mb-1">Enterprise</h3>
+          <p class="text-sm text-primary-500 mb-6">For organizations at scale</p>
+          <div class="flex items-baseline gap-1 mb-8">
+            <span class="text-4xl font-bold">Custom</span>
+          </div>
+          <ul class="space-y-3 mb-8" role="list">
+            <li class="flex items-start gap-3 text-sm text-primary-700">
+              <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+              Everything in Pro
+            </li>
+            <li class="flex items-start gap-3 text-sm text-primary-700">
+              <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+              SSO & SAML authentication
+            </li>
+            <li class="flex items-start gap-3 text-sm text-primary-700">
+              <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+              Custom integrations & API
+            </li>
+            <li class="flex items-start gap-3 text-sm text-primary-700">
+              <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+              Dedicated success manager
+            </li>
+            <li class="flex items-start gap-3 text-sm text-primary-700">
+              <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+              99.99% uptime SLA
+            </li>
+          </ul>
+          <a href="#" class="block text-center w-full py-3 px-6 rounded-xl border border-primary-200 text-primary-700 font-semibold hover:bg-primary-50 transition-colors duration-200 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2">Contact Sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- FAQ                                         -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="py-20 sm:py-28 bg-white/40" id="faq">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <p class="fade-up text-sm font-semibold text-primary-500 uppercase tracking-widest mb-4">FAQ</p>
+        <h2 class="fade-up text-3xl sm:text-4xl font-bold">Common questions</h2>
+      </div>
+
+      <div class="space-y-4 fade-up" role="list">
+        <!-- FAQ Item -->
+        <details class="group bg-white rounded-2xl border border-primary-100 shadow-sm overflow-hidden">
+          <summary class="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer list-none font-semibold text-primary-900 hover:bg-primary-50/50 transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500">
+            How does the free trial work?
+            <svg class="w-5 h-5 text-primary-400 shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+          </summary>
+          <div class="px-6 pb-5 text-sm text-primary-600 leading-relaxed">
+            You get full access to all Pro features for 14 days — no credit card required. At the end of your trial, you can downgrade to the free Starter plan or upgrade to keep Pro features.
+          </div>
+        </details>
+
+        <details class="group bg-white rounded-2xl border border-primary-100 shadow-sm overflow-hidden">
+          <summary class="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer list-none font-semibold text-primary-900 hover:bg-primary-50/50 transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500">
+            Can I import data from other tools?
+            <svg class="w-5 h-5 text-primary-400 shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+          </summary>
+          <div class="px-6 pb-5 text-sm text-primary-600 leading-relaxed">
+            Yes. We support one-click imports from Jira, Asana, Trello, Monday.com, ClickUp, and Notion. Your projects, tasks, and history come over seamlessly.
+          </div>
+        </details>
+
+        <details class="group bg-white rounded-2xl border border-primary-100 shadow-sm overflow-hidden">
+          <summary class="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer list-none font-semibold text-primary-900 hover:bg-primary-50/50 transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500">
+            Is my data secure?
+            <svg class="w-5 h-5 text-primary-400 shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+          </summary>
+          <div class="px-6 pb-5 text-sm text-primary-600 leading-relaxed">
+            Absolutely. We're SOC 2 Type II certified, GDPR compliant, and encrypt all data at rest and in transit. Enterprise plans include SSO, SAML, and custom data residency options.
+          </div>
+        </details>
+
+        <details class="group bg-white rounded-2xl border border-primary-100 shadow-sm overflow-hidden">
+          <summary class="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer list-none font-semibold text-primary-900 hover:bg-primary-50/50 transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500">
+            Can I cancel anytime?
+            <svg class="w-5 h-5 text-primary-400 shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+          </summary>
+          <div class="px-6 pb-5 text-sm text-primary-600 leading-relaxed">
+            Yes. No contracts, no lock-in. Cancel from your billing settings in one click. You'll keep access until the end of your billing period, and we'll export your data on request.
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- FINAL CTA                                   -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="py-20 sm:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="fade-up relative bg-gradient-to-br from-primary-600 to-primary-800 rounded-3xl p-12 sm:p-16 text-center overflow-hidden">
+        <!-- Decorative orbs -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-primary-400/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+        <div class="absolute bottom-0 left-0 w-48 h-48 bg-primary-500/20 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
+
+        <div class="relative">
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6">Ready to supercharge your team?</h2>
+          <p class="text-lg text-primary-200 max-w-2xl mx-auto mb-10 leading-relaxed">
+            Join 10,000+ teams who ship faster with Pulse. Start your free trial today — no credit card, no commitment.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="#" class="cta-glow w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-cta-500 hover:bg-cta-600 text-white font-semibold text-lg rounded-2xl transition-colors duration-200 cursor-pointer focus-visible:ring-2 focus-visible:ring-cta-400 focus-visible:ring-offset-2 focus-visible:ring-offset-primary-700 shadow-lg shadow-cta-600/30">
+              Start Free Trial
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </a>
+            <a href="#" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-lg rounded-2xl transition-colors duration-200 cursor-pointer focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-offset-2 focus-visible:ring-offset-primary-700">
+              Schedule a Demo
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- FOOTER                                      -->
+  <!-- ═══════════════════════════════════════════ -->
+  <footer class="bg-primary-900 text-primary-300 pt-16 pb-8" role="contentinfo">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+        <!-- Brand -->
+        <div class="col-span-2 md:col-span-1">
+          <a href="#" class="flex items-center gap-2 mb-4 cursor-pointer" aria-label="Pulse home">
+            <svg class="w-8 h-8 text-primary-400" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <circle cx="16" cy="16" r="14" fill="currentColor"/>
+              <path d="M10 16 L14 20 L22 12" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="text-xl font-bold text-white">Pulse</span>
+          </a>
+          <p class="text-sm text-primary-400 leading-relaxed">The modern workflow platform for teams who ship.</p>
+        </div>
+
+        <!-- Product -->
+        <div>
+          <h4 class="text-white font-semibold text-sm mb-4">Product</h4>
+          <ul class="space-y-2.5" role="list">
+            <li><a href="#features" class="text-sm hover:text-white transition-colors duration-200 cursor-pointer">Features</a></li>
+            <li><a href="#pricing" class="text-sm hover:text-white transition-colors duration-200 cursor-pointer">Pricing</a></li>
+            <li><a href="#" class="text-sm hover:text-white transition-colors duration-200 cursor-pointer">Integrations</a></li>
+            <li><a href="#" class="text-sm hover:text-white transition-colors duration-200 cursor-pointer">Changelog</a></li>
+          </ul>
+        </div>
+
+        <!-- Company -->
+        <div>
+          <h4 class="text-white font-semibold text-sm mb-4">Company</h4>
+          <ul class="space-y-2.5" role="list">
+            <li><a href="#" class="text-sm hover:text-white transition-colors duration-200 cursor-pointer">About</a></li>
+            <li><a href="#" class="text-sm hover:text-white transition-colors duration-200 cursor-pointer">Blog</a></li>
+            <li><a href="#" class="text-sm hover:text-white transition-colors duration-200 cursor-pointer">Careers</a></li>
+            <li><a href="#" class="text-sm hover:text-white transition-colors duration-200 cursor-pointer">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal -->
+        <div>
+          <h4 class="text-white font-semibold text-sm mb-4">Legal</h4>
+          <ul class="space-y-2.5" role="list">
+            <li><a href="#" class="text-sm hover:text-white transition-colors duration-200 cursor-pointer">Privacy Policy</a></li>
+            <li><a href="#" class="text-sm hover:text-white transition-colors duration-200 cursor-pointer">Terms of Service</a></li>
+            <li><a href="#" class="text-sm hover:text-white transition-colors duration-200 cursor-pointer">Security</a></li>
+            <li><a href="#" class="text-sm hover:text-white transition-colors duration-200 cursor-pointer">GDPR</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 border-t border-primary-800">
+        <p class="text-xs text-primary-500">&copy; 2026 Pulse, Inc. All rights reserved.</p>
+        <div class="flex items-center gap-4">
+          <a href="#" class="text-primary-500 hover:text-white transition-colors duration-200 cursor-pointer" aria-label="Twitter">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="#" class="text-primary-500 hover:text-white transition-colors duration-200 cursor-pointer" aria-label="GitHub">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          </a>
+          <a href="#" class="text-primary-500 hover:text-white transition-colors duration-200 cursor-pointer" aria-label="LinkedIn">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- JAVASCRIPT — Animations & Interactions      -->
+  <!-- ═══════════════════════════════════════════ -->
+  <script>
+    // ── Scroll-triggered animations ──
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          // Don't unobserve stagger children — let parent handle
+          if (!entry.target.closest('.stagger') || entry.target.classList.contains('stagger')) {
+            observer.unobserve(entry.target);
+          }
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+    document.querySelectorAll('.fade-up, .fade-in, .slide-left, .slide-right, .scale-in').forEach(el => {
+      observer.observe(el);
+    });
+
+    // ── Counter animation ──
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.dataset.target);
+          const duration = 2000;
+          const startTime = performance.now();
+
+          // Respect reduced motion
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            el.textContent = target;
+            counterObserver.unobserve(el);
+            return;
+          }
+
+          function animate(currentTime) {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            // Ease out cubic
+            const eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = Math.floor(target * eased);
+            if (progress < 1) {
+              requestAnimationFrame(animate);
+            } else {
+              el.textContent = target;
+            }
+          }
+          requestAnimationFrame(animate);
+          counterObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+
+    // ── Mobile menu toggle ──
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuBtn.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', !isOpen);
+    });
+
+    // Close mobile menu on link click
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // ── Navbar shadow on scroll ──
+    const navbar = document.getElementById('navbar');
+    let lastScroll = 0;
+
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.scrollY;
+      if (currentScroll > 50) {
+        navbar.classList.add('shadow-xl');
+        navbar.classList.remove('shadow-lg');
+      } else {
+        navbar.classList.remove('shadow-xl');
+        navbar.classList.add('shadow-lg');
+      }
+      lastScroll = currentScroll;
+    }, { passive: true });
+
+    // ── Smooth scroll for anchor links ──
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          const navHeight = navbar.offsetHeight + 32;
+          const targetPos = target.getBoundingClientRect().top + window.scrollY - navHeight;
+          window.scrollTo({ top: targetPos, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
