@@ -3,31 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="LinkHub brings your conversations, files, and decisions into one warm, organized space. Your team's favorite place to talk.">
-  <meta name="theme-color" content="#F97066">
+  <meta name="description" content="LinkHub brings your conversations, files, and decisions into one organized space. Your team's favorite place to talk.">
+  <meta name="theme-color" content="#14b8a6">
 
   <!-- Open Graph -->
   <meta property="og:title" content="LinkHub — Your Team's Favorite Place to Talk">
-  <meta property="og:description" content="LinkHub brings your conversations, files, and decisions into one warm, organized space. No more lost messages.">
+  <meta property="og:description" content="LinkHub brings your conversations, files, and decisions into one organized space. Your team's favorite place to talk.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://linkhub.io">
-  <meta property="og:image" content="https://linkhub.io/og-image.png">
+  <meta property="og:image" content="og-image.png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="LinkHub — Your Team's Favorite Place to Talk">
-  <meta name="twitter:description" content="LinkHub brings your conversations, files, and decisions into one warm, organized space. No more lost messages.">
-  <meta name="twitter:image" content="https://linkhub.io/og-image.png">
+  <meta name="twitter:description" content="LinkHub brings your conversations, files, and decisions into one organized space. Your team's favorite place to talk.">
+  <meta name="twitter:image" content="og-image.png">
 
   <title>LinkHub — Your Team's Favorite Place to Talk</title>
 
-  <!-- Favicon: inline SVG coral chain-link icon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='12' cy='16' rx='7' ry='10' fill='none' stroke='%23F97066' stroke-width='2.5' transform='rotate(-30 12 16)'/%3E%3Cellipse cx='20' cy='16' rx='7' ry='10' fill='none' stroke='%23F97066' stroke-width='2.5' transform='rotate(30 20 16)'/%3E%3C/svg%3E">
+  <!-- Favicon: inline SVG teal chain-link icon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='12' cy='16' rx='7' ry='10' fill='none' stroke='%232dd4bf' stroke-width='2.5' transform='rotate(-30 12 16)'/%3E%3Cellipse cx='20' cy='16' rx='7' ry='10' fill='none' stroke='%232dd4bf' stroke-width='2.5' transform='rotate(30 20 16)'/%3E%3C/svg%3E">
 
-  <!-- Google Fonts: Plus Jakarta Sans -->
+  <!-- Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Fonts: Cabinet Grotesk via Fontshare -->
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -36,39 +40,39 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Plus Jakarta Sans', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Cabinet Grotesk', 'Inter', 'system-ui', 'sans-serif'],
           },
           colors: {
-            coral: {
-              50: '#FFF5F5',
-              100: '#FED7D7',
-              200: '#FEB2B2',
-              400: '#FC8181',
-              500: '#F97066',
-              600: '#E53E3E',
-            },
-          },
-        },
-      },
+            'base': {
+              950: '#0a0a1a',
+              900: '#0f1225',
+              800: '#111827',
+              700: '#1e293b',
+            }
+          }
+        }
+      }
     }
   </script>
 
-  <!-- Lucide Icons -->
+  <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 
   <style>
-    /* fade-up animation */
+    /* ─── Scroll-triggered animations ─── */
+
     .fade-up {
-      transform: translateY(32px);
       opacity: 0;
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .fade-up.visible {
-      transform: translateY(0);
       opacity: 1;
+      transform: translateY(0);
     }
 
-    /* fade-in animation */
     .fade-in {
       opacity: 0;
       transition: opacity 0.6s ease;
@@ -77,902 +81,650 @@
       opacity: 1;
     }
 
-    /* scale-in animation */
     .scale-in {
-      transform: scale(0.9);
       opacity: 0;
-      transition: transform 0.5s ease, opacity 0.5s ease;
+      transform: scale(0.92);
+      transition: opacity 0.6s ease, transform 0.6s ease;
     }
     .scale-in.visible {
-      transform: scale(1);
       opacity: 1;
+      transform: scale(1);
     }
 
-    /* stagger children */
+    .slide-right {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .slide-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .slide-left {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .slide-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Stagger delays */
     .stagger > *:nth-child(1) { transition-delay: 100ms; }
     .stagger > *:nth-child(2) { transition-delay: 200ms; }
     .stagger > *:nth-child(3) { transition-delay: 300ms; }
     .stagger > *:nth-child(4) { transition-delay: 400ms; }
     .stagger > *:nth-child(5) { transition-delay: 500ms; }
     .stagger > *:nth-child(6) { transition-delay: 600ms; }
+    .stagger > *:nth-child(7) { transition-delay: 700ms; }
+    .stagger > *:nth-child(8) { transition-delay: 800ms; }
 
-    /* prefers-reduced-motion */
-    @media (prefers-reduced-motion: reduce) {
-      .fade-up,
-      .fade-in,
-      .scale-in {
-        transform: none;
-        opacity: 1;
-        transition: none;
-      }
-      .stagger > * {
-        transition-delay: 0ms !important;
-      }
-      .cta-glow {
-        animation: none !important;
-      }
+    /* ─── Infinite animations ─── */
+
+    @keyframes float-1 {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50%       { transform: translateY(-12px) rotate(1deg); }
+    }
+    @keyframes float-2 {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50%       { transform: translateY(-10px) rotate(-1deg); }
+    }
+    @keyframes float-3 {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50%       { transform: translateY(-8px) rotate(0.5deg); }
     }
 
-    /* gradient text */
+    .float-1 { animation: float-1 3s ease-in-out infinite; }
+    .float-2 { animation: float-2 3.5s ease-in-out infinite; }
+    .float-3 { animation: float-3 4s ease-in-out infinite; }
+
+    @keyframes glow-pulse {
+      0%, 100% { box-shadow: 0 0 20px 0px rgba(45, 212, 191, 0.3); }
+      50%       { box-shadow: 0 0 40px 8px rgba(45, 212, 191, 0.55); }
+    }
+    .cta-glow { animation: glow-pulse 2.5s ease-in-out infinite; }
+
+    @keyframes gradient-shift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .gradient-shift {
+      background-size: 200% 200%;
+      animation: gradient-shift 8s ease infinite;
+    }
+
+    /* Typing indicator dots */
+    @keyframes typing {
+      0%, 100% { opacity: 0.3; transform: scale(0.8); }
+      50%       { opacity: 1;   transform: scale(1); }
+    }
+    .typing-dot:nth-child(1) { animation: typing 1.4s ease-in-out infinite; }
+    .typing-dot:nth-child(2) { animation: typing 1.4s ease-in-out 0.2s infinite; }
+    .typing-dot:nth-child(3) { animation: typing 1.4s ease-in-out 0.4s infinite; }
+
+    /* ─── Micro-interactions ─── */
+
+    .hover-lift {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .hover-lift:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .hover-glow {
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .hover-glow:hover {
+      border-color: rgba(45, 212, 191, 0.4);
+      box-shadow: 0 0 20px rgba(45, 212, 191, 0.1);
+    }
+
+    /* ─── Utilities ─── */
+
     .gradient-text {
-      background: linear-gradient(135deg, #F97066, #E53E3E);
+      background: linear-gradient(135deg, #2dd4bf 0%, #14b8a6 50%, #0d9488 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
 
-    /* CTA glow pulse */
-    @keyframes cta-pulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(249, 112, 102, 0.4); }
-      50% { box-shadow: 0 0 24px 8px rgba(249, 112, 102, 0.15); }
-    }
-    .cta-glow {
-      animation: cta-pulse 2.5s infinite;
-    }
-
-    /* nav blur */
     .nav-blur {
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
     }
 
-    /* custom scrollbar */
+    .glass {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .bar-fill {
+      width: 0;
+      transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+
+    .faq-chevron {
+      transition: transform 0.3s ease;
+    }
+    .faq-chevron.open {
+      transform: rotate(180deg);
+    }
+
+    /* Custom scrollbar */
     ::-webkit-scrollbar {
       width: 8px;
-      height: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: #FFF5F5;
+      background: #0a0a1a;
     }
     ::-webkit-scrollbar-thumb {
-      background: #FEB2B2;
+      background: #1e293b;
       border-radius: 4px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #FC8181;
+      background: #2dd4bf;
     }
 
-    /* focus-visible ring styles */
-    a:focus-visible,
-    button:focus-visible {
-      outline: 2px solid #F97066;
+    /* Focus visible */
+    :focus-visible {
+      outline: 2px solid #2dd4bf;
       outline-offset: 2px;
-      border-radius: 8px;
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .fade-up, .fade-in, .scale-in, .slide-right, .slide-left {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* Grid background pattern */
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(45, 212, 191, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(45, 212, 191, 0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
     }
   </style>
 </head>
 
-<body class="bg-coral-50 text-stone-800 font-sans antialiased">
+<body class="bg-base-950 text-slate-200 font-sans antialiased">
 
-  <!-- ===================== NAVIGATION ===================== -->
-  <header class="fixed top-4 left-4 right-4 z-50 nav-blur bg-orange-50/80 border border-orange-200/60 rounded-2xl shadow-lg" id="navbar">
-    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between" aria-label="Main navigation">
+  <!-- Skip nav -->
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[60] focus:bg-teal-500 focus:text-base-950 focus:px-4 focus:py-2 focus:rounded-lg focus:font-semibold">Skip to main content</a>
 
-      <!-- Logo -->
-      <a href="#" class="flex items-center gap-2">
-        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <ellipse cx="12" cy="16" rx="7" ry="10" stroke="#F97066" stroke-width="2.5" transform="rotate(-30 12 16)" />
-          <ellipse cx="20" cy="16" rx="7" ry="10" stroke="#F97066" stroke-width="2.5" transform="rotate(30 20 16)" />
-        </svg>
-        <span class="text-xl font-bold text-stone-800">LinkHub</span>
-      </a>
+  <!-- ─── Navigation ─── -->
+  <header>
+    <nav id="navbar" class="fixed top-4 left-4 right-4 z-50 nav-blur bg-base-900/80 border border-base-700/60 rounded-2xl shadow-lg" aria-label="Main navigation">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex items-center justify-between h-14">
 
-      <!-- Desktop links -->
-      <div class="hidden md:flex items-center gap-8">
-        <a href="#features" class="text-sm font-medium text-stone-600 hover:text-coral-500 transition-colors">Features</a>
-        <a href="#how-it-works" class="text-sm font-medium text-stone-600 hover:text-coral-500 transition-colors">How It Works</a>
-        <a href="#testimonials" class="text-sm font-medium text-stone-600 hover:text-coral-500 transition-colors">Testimonials</a>
-        <a href="#pricing" class="text-sm font-medium text-stone-600 hover:text-coral-500 transition-colors">Pricing</a>
+          <!-- Logo -->
+          <a href="/" class="flex items-center gap-2 flex-shrink-0" aria-label="LinkHub home">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="w-7 h-7" aria-hidden="true">
+              <ellipse cx="12" cy="16" rx="7" ry="10" fill="none" stroke="#2dd4bf" stroke-width="2.5" transform="rotate(-30 12 16)"/>
+              <ellipse cx="20" cy="16" rx="7" ry="10" fill="none" stroke="#2dd4bf" stroke-width="2.5" transform="rotate(30 20 16)"/>
+            </svg>
+            <span class="font-display font-bold text-lg text-teal-50 tracking-tight">LinkHub</span>
+          </a>
+
+          <!-- Desktop links -->
+          <ul class="hidden md:flex items-center gap-1" role="list">
+            <li><a href="#features" class="text-slate-400 hover:text-teal-400 transition-colors px-3 py-2 rounded-lg text-sm font-medium">Features</a></li>
+            <li><a href="#showcase" class="text-slate-400 hover:text-teal-400 transition-colors px-3 py-2 rounded-lg text-sm font-medium">Showcase</a></li>
+            <li><a href="#testimonials" class="text-slate-400 hover:text-teal-400 transition-colors px-3 py-2 rounded-lg text-sm font-medium">Testimonials</a></li>
+            <li><a href="#pricing" class="text-slate-400 hover:text-teal-400 transition-colors px-3 py-2 rounded-lg text-sm font-medium">Pricing</a></li>
+          </ul>
+
+          <!-- Desktop right actions -->
+          <div class="hidden md:flex items-center gap-3">
+            <a href="/login" class="text-slate-400 hover:text-slate-200 transition-colors text-sm font-medium px-3 py-2">Log in</a>
+            <a href="/signup" class="bg-teal-500 hover:bg-teal-400 text-base-950 font-semibold text-sm px-4 py-2 rounded-xl transition-colors">Get Started Free</a>
+          </div>
+
+          <!-- Mobile hamburger -->
+          <button
+            id="mobile-menu-btn"
+            class="md:hidden flex items-center justify-center w-9 h-9 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-base-700/60 transition-colors"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Open navigation menu"
+          >
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Mobile dropdown -->
+        <div id="mobile-menu" class="md:hidden hidden pb-4" role="menu">
+          <ul class="flex flex-col gap-1 pt-2 border-t border-base-700/60" role="list">
+            <li><a href="#features" class="block text-slate-400 hover:text-teal-400 transition-colors px-3 py-2 rounded-lg text-sm font-medium" role="menuitem">Features</a></li>
+            <li><a href="#showcase" class="block text-slate-400 hover:text-teal-400 transition-colors px-3 py-2 rounded-lg text-sm font-medium" role="menuitem">Showcase</a></li>
+            <li><a href="#testimonials" class="block text-slate-400 hover:text-teal-400 transition-colors px-3 py-2 rounded-lg text-sm font-medium" role="menuitem">Testimonials</a></li>
+            <li><a href="#pricing" class="block text-slate-400 hover:text-teal-400 transition-colors px-3 py-2 rounded-lg text-sm font-medium" role="menuitem">Pricing</a></li>
+            <li class="pt-2 flex flex-col gap-2">
+              <a href="/login" class="text-center text-slate-400 hover:text-slate-200 transition-colors text-sm font-medium px-3 py-2 rounded-lg border border-base-700 hover:bg-base-700/40">Log in</a>
+              <a href="/signup" class="text-center bg-teal-500 hover:bg-teal-400 text-base-950 font-semibold text-sm px-4 py-2 rounded-xl transition-colors">Get Started Free</a>
+            </li>
+          </ul>
+        </div>
       </div>
-
-      <!-- Desktop right buttons -->
-      <div class="hidden md:flex items-center gap-3">
-        <a href="#" class="text-sm font-medium text-stone-600 hover:text-coral-500 transition-colors">Log in</a>
-        <a href="#" class="bg-coral-500 hover:bg-coral-600 text-white px-5 py-2.5 rounded-xl font-semibold text-sm transition-colors">Get Started Free</a>
-      </div>
-
-      <!-- Mobile menu button -->
-      <button class="md:hidden" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
-        <i data-lucide="menu" class="w-6 h-6 text-stone-700"></i>
-      </button>
-
     </nav>
-
-    <!-- Mobile menu dropdown -->
-    <div id="mobile-menu" class="md:hidden hidden border-t border-orange-100 px-4 pb-4 pt-2">
-      <a href="#features" class="mobile-link block px-4 py-3 rounded-lg text-sm font-medium text-stone-600 hover:text-coral-500 hover:bg-coral-50 transition-colors">Features</a>
-      <a href="#how-it-works" class="mobile-link block px-4 py-3 rounded-lg text-sm font-medium text-stone-600 hover:text-coral-500 hover:bg-coral-50 transition-colors">How It Works</a>
-      <a href="#testimonials" class="mobile-link block px-4 py-3 rounded-lg text-sm font-medium text-stone-600 hover:text-coral-500 hover:bg-coral-50 transition-colors">Testimonials</a>
-      <a href="#pricing" class="mobile-link block px-4 py-3 rounded-lg text-sm font-medium text-stone-600 hover:text-coral-500 hover:bg-coral-50 transition-colors">Pricing</a>
-      <div class="border-t border-orange-100 mt-2 pt-2 flex flex-col gap-2">
-        <a href="#" class="block px-4 py-3 rounded-lg text-sm font-medium text-stone-600 hover:text-coral-500 transition-colors">Log in</a>
-        <a href="#" class="block px-4 py-3 rounded-lg bg-coral-500 hover:bg-coral-600 text-white text-sm font-semibold text-center transition-colors">Get Started Free</a>
-      </div>
-    </div>
   </header>
 
-  <!-- ===================== MAIN CONTENT ===================== -->
-  <main>
+  <main id="main">
 
-    <!-- ===================== HERO SECTION ===================== -->
-    <section id="hero" class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 overflow-hidden">
+    <!-- ─── Hero Section ─── -->
+    <section class="relative overflow-hidden pt-32 sm:pt-40 pb-20 sm:pb-28" aria-labelledby="hero-heading">
 
-      <!-- Background blobs -->
-      <div class="absolute -z-10 top-0 left-0 w-[500px] h-[500px] bg-coral-200/20 rounded-full blur-3xl"></div>
-      <div class="absolute -z-10 bottom-0 right-0 w-[400px] h-[400px] bg-coral-200/10 rounded-full blur-3xl"></div>
+      <!-- Background effects -->
+      <div class="absolute inset-0 grid-bg pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] rounded-full gradient-shift pointer-events-none" style="background: radial-gradient(ellipse at center, rgba(20, 184, 166, 0.12) 0%, rgba(13, 148, 136, 0.06) 50%, transparent 70%);" aria-hidden="true"></div>
+      <div class="absolute bottom-0 right-0 w-[400px] h-[400px] rounded-full pointer-events-none" style="background: radial-gradient(ellipse at center, rgba(45, 212, 191, 0.07) 0%, transparent 70%);" aria-hidden="true"></div>
 
-      <!-- Content wrapper -->
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-4xl mx-auto text-center">
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
-          <!-- Badge -->
-          <div class="fade-up inline-flex items-center gap-2 px-4 py-1.5 bg-coral-100 border border-coral-200 rounded-full text-sm font-medium text-coral-600 mb-8">
-            <i data-lucide="video" class="w-4 h-4"></i>
-            Now with video huddles
-          </div>
+          <!-- Left: Copy -->
+          <div class="fade-up stagger">
 
-          <!-- Headline -->
-          <h1 class="fade-up text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1] mb-6 text-stone-800">
-            Your team's<br>
-            <span class="gradient-text">favorite</span> place to talk.
-          </h1>
-
-          <!-- Subheadline -->
-          <p class="fade-up text-lg sm:text-xl text-stone-500 max-w-2xl mx-auto mb-10 leading-relaxed">
-            LinkHub brings your conversations, files, and decisions into one warm, organized space. No more lost messages.
-          </p>
-
-          <!-- CTA group -->
-          <div class="fade-up flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
-            <a href="#" class="cta-glow w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-coral-500 hover:bg-coral-600 text-white font-semibold text-lg rounded-2xl transition-colors shadow-lg shadow-coral-500/25">
-              Start Free — No Card Needed
-              <i data-lucide="arrow-right" class="w-5 h-5"></i>
-            </a>
-            <a href="#" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/60 hover:bg-white border border-orange-200 text-stone-700 font-semibold text-lg rounded-2xl transition-colors">
-              <i data-lucide="play" class="w-5 h-5"></i>
-              Watch a 2-min Demo
-            </a>
-          </div>
-
-          <!-- Social proof strip -->
-          <div class="fade-up flex flex-col items-center gap-3">
-            <div class="flex -space-x-3">
-              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face" alt="Team member portrait" class="w-10 h-10 rounded-full border-2 border-white object-cover" loading="lazy">
-              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face" alt="Team member portrait" class="w-10 h-10 rounded-full border-2 border-white object-cover" loading="lazy">
-              <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face" alt="Team member portrait" class="w-10 h-10 rounded-full border-2 border-white object-cover" loading="lazy">
-              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face" alt="Team member portrait" class="w-10 h-10 rounded-full border-2 border-white object-cover" loading="lazy">
-              <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=80&h=80&fit=crop&crop=face" alt="Team member portrait" class="w-10 h-10 rounded-full border-2 border-white object-cover" loading="lazy">
-            </div>
-            <p class="text-sm text-stone-500">Loved by <span class="font-bold text-stone-800">8,000+</span> teams worldwide</p>
-          </div>
-
-        </div>
-
-        <!-- Hero visual: Chat UI mockup -->
-        <div class="fade-up mt-16 max-w-5xl mx-auto">
-          <div class="rounded-2xl border border-orange-200/60 bg-white/60 shadow-2xl shadow-coral-500/10 overflow-hidden">
-
-            <!-- Browser chrome bar -->
-            <div class="flex items-center gap-2 px-4 py-3 bg-white/80 border-b border-orange-100">
-              <div class="flex items-center gap-1.5">
-                <div class="w-3 h-3 rounded-full bg-red-400"></div>
-                <div class="w-3 h-3 rounded-full bg-amber-400"></div>
-                <div class="w-3 h-3 rounded-full bg-green-400"></div>
-              </div>
-              <div class="flex-1 flex justify-center">
-                <div class="bg-orange-50 rounded-lg px-4 py-1 text-xs text-stone-400 font-medium">app.linkhub.io/workspace</div>
-              </div>
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 bg-teal-500/10 text-teal-400 border border-teal-500/20 rounded-full px-4 py-1.5 text-sm font-medium mb-6">
+              <i data-lucide="video" class="w-4 h-4" aria-hidden="true"></i>
+              Now with video huddles
             </div>
 
-            <!-- Chat mockup content -->
-            <div class="p-6 sm:p-8 bg-gradient-to-br from-white to-orange-50/50">
-              <div class="flex gap-4">
+            <!-- Headline -->
+            <h1 id="hero-heading" class="text-5xl md:text-6xl lg:text-7xl font-display font-extrabold text-teal-50 leading-[1.05] tracking-tight mb-6">
+              Your team's<br>
+              <span class="gradient-text">favorite</span> place<br>
+              to talk.
+            </h1>
 
-                <!-- Left sidebar: channel list -->
-                <div class="hidden sm:block w-48 border-r border-orange-100 pr-4">
-                  <p class="text-xs font-semibold text-stone-400 uppercase tracking-wider mb-3">Channels</p>
-                  <div class="space-y-1">
-                    <a href="#" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm bg-coral-50 text-coral-600 font-medium">
-                      <i data-lucide="hash" class="w-4 h-4"></i>
-                      general
-                    </a>
-                    <a href="#" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-stone-600 hover:bg-orange-50 transition-colors">
-                      <i data-lucide="hash" class="w-4 h-4"></i>
-                      design
-                    </a>
-                    <a href="#" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-stone-600 hover:bg-orange-50 transition-colors">
-                      <i data-lucide="hash" class="w-4 h-4"></i>
-                      engineering
-                    </a>
-                  </div>
-                </div>
+            <!-- Subheadline -->
+            <p class="text-lg sm:text-xl text-slate-400 leading-relaxed mb-8 max-w-lg">
+              LinkHub brings your conversations, files, and decisions into one organized space. No more lost messages.
+            </p>
 
-                <!-- Main chat area -->
-                <div class="flex-1 space-y-4">
+            <!-- CTA group -->
+            <div class="flex flex-col sm:flex-row gap-4 mb-10">
+              <a
+                href="/signup"
+                class="cta-glow inline-flex items-center justify-center gap-2 bg-gradient-to-r from-teal-500 to-teal-400 hover:from-teal-400 hover:to-teal-300 text-base-950 font-bold text-base px-8 py-4 rounded-2xl transition-all duration-200"
+              >
+                Start Free — No Card Needed
+                <i data-lucide="arrow-right" class="w-5 h-5" aria-hidden="true"></i>
+              </a>
+              <a
+                href="#showcase"
+                class="inline-flex items-center justify-center gap-2 bg-transparent border border-base-700 hover:border-base-600 text-slate-200 hover:text-white font-semibold text-base px-8 py-4 rounded-2xl transition-all duration-200"
+              >
+                <i data-lucide="play" class="w-5 h-5 text-teal-400" aria-hidden="true"></i>
+                Watch a 2-min Demo
+              </a>
+            </div>
 
-                  <!-- Message 1 -->
-                  <div class="flex gap-3">
-                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face" alt="Sarah Chen's avatar" class="w-8 h-8 rounded-full object-cover" loading="lazy">
-                    <div>
-                      <div class="flex items-center gap-2">
-                        <span class="text-sm font-bold text-stone-800">Sarah Chen</span>
-                        <span class="text-xs text-stone-400">10:32 AM</span>
-                      </div>
-                      <p class="text-sm text-stone-600">Hey team! Just pushed the new onboarding flow. Can someone review the PR?</p>
-                      <div class="mt-1">
-                        <span class="text-xs text-coral-500 cursor-pointer hover:underline">2 replies</span>
-                      </div>
-                    </div>
-                  </div>
+            <!-- Social proof -->
+            <div class="flex items-center gap-4">
+              <div class="flex -space-x-3" role="img" aria-label="Avatars of LinkHub team users">
+                <img
+                  src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face"
+                  alt="Team member avatar"
+                  class="w-9 h-9 rounded-full border-2 border-base-950 object-cover"
+                  loading="lazy"
+                >
+                <img
+                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face"
+                  alt="Team member avatar"
+                  class="w-9 h-9 rounded-full border-2 border-base-950 object-cover"
+                  loading="lazy"
+                >
+                <img
+                  src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face"
+                  alt="Team member avatar"
+                  class="w-9 h-9 rounded-full border-2 border-base-950 object-cover"
+                  loading="lazy"
+                >
+                <img
+                  src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face"
+                  alt="Team member avatar"
+                  class="w-9 h-9 rounded-full border-2 border-base-950 object-cover"
+                  loading="lazy"
+                >
+                <img
+                  src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=80&h=80&fit=crop&crop=face"
+                  alt="Team member avatar"
+                  class="w-9 h-9 rounded-full border-2 border-base-950 object-cover"
+                  loading="lazy"
+                >
+              </div>
+              <p class="text-sm text-slate-400">
+                Loved by <span class="text-teal-400 font-semibold">8,000+ teams</span>
+              </p>
+            </div>
 
-                  <!-- Message 2 -->
-                  <div class="flex gap-3">
-                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face" alt="Marcus Rivera's avatar" class="w-8 h-8 rounded-full object-cover" loading="lazy">
-                    <div>
-                      <div class="flex items-center gap-2">
-                        <span class="text-sm font-bold text-stone-800">Marcus Rivera</span>
-                        <span class="text-xs text-stone-400">10:35 AM</span>
-                      </div>
-                      <p class="text-sm text-stone-600">On it! The designs look great btw.</p>
-                      <div class="mt-1">
-                        <span class="bg-orange-50 border border-orange-200 px-2 py-0.5 rounded-full text-xs cursor-default inline-flex items-center gap-1"><i data-lucide="thumbs-up" class="w-3 h-3"></i> 3</span>
-                      </div>
-                    </div>
-                  </div>
+          </div>
 
-                  <!-- Message 3 -->
-                  <div class="flex gap-3">
-                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face" alt="Aisha Patel's avatar" class="w-8 h-8 rounded-full object-cover" loading="lazy">
-                    <div>
-                      <div class="flex items-center gap-2">
-                        <span class="text-sm font-bold text-stone-800">Aisha Patel</span>
-                        <span class="text-xs text-stone-400">10:38 AM</span>
-                      </div>
-                      <p class="text-sm text-stone-600">Shipped the analytics dashboard yesterday. Metrics are looking solid so far.</p>
-                    </div>
-                  </div>
+          <!-- Right: Chat cards -->
+          <div class="slide-left relative flex flex-col gap-4 py-4">
 
-                  <!-- Message 4 -->
-                  <div class="flex gap-3">
-                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face" alt="James Wilson's avatar" class="w-8 h-8 rounded-full object-cover" loading="lazy">
-                    <div>
-                      <div class="flex items-center gap-2">
-                        <span class="text-sm font-bold text-stone-800">James Wilson</span>
-                        <span class="text-xs text-stone-400">10:42 AM</span>
-                      </div>
-                      <p class="text-sm text-stone-600">Quick sync at 2pm? Want to align on the roadmap before Friday.</p>
-                    </div>
-                  </div>
+            <!-- Card 1: Sarah Chen -->
+            <div class="float-1 bg-base-800 border border-base-700 rounded-xl p-4 flex items-start gap-3 shadow-lg">
+              <img
+                src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face"
+                alt="Sarah Chen's avatar"
+                class="w-10 h-10 rounded-full object-cover flex-shrink-0"
+                loading="lazy"
+              >
+              <div>
+                <p class="text-sm font-semibold text-teal-50 mb-1">Sarah Chen</p>
+                <p class="text-sm text-slate-300">Shipped the new dashboard! Let me know what you think.</p>
+              </div>
+            </div>
 
+            <!-- Card 2: Alex Rivera (offset right) -->
+            <div class="float-2 ml-8 bg-base-800 border border-base-700 rounded-xl p-4 flex items-start gap-3 shadow-lg">
+              <img
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face"
+                alt="Alex Rivera's avatar"
+                class="w-10 h-10 rounded-full object-cover flex-shrink-0"
+                loading="lazy"
+              >
+              <div>
+                <p class="text-sm font-semibold text-teal-50 mb-1">Alex Rivera</p>
+                <p class="text-sm text-slate-300">Looks incredible, merging the PR now.</p>
+              </div>
+            </div>
+
+            <!-- Card 3: Priya Patel — typing indicator -->
+            <div class="float-3 bg-base-800 border border-base-700 rounded-xl p-4 flex items-start gap-3 shadow-lg">
+              <img
+                src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face"
+                alt="Priya Patel's avatar"
+                class="w-10 h-10 rounded-full object-cover flex-shrink-0"
+                loading="lazy"
+              >
+              <div>
+                <p class="text-sm font-semibold text-teal-50 mb-2">Priya Patel</p>
+                <div class="flex items-center gap-1.5" aria-label="Priya is typing">
+                  <span class="typing-dot w-2 h-2 rounded-full bg-slate-400 inline-block"></span>
+                  <span class="typing-dot w-2 h-2 rounded-full bg-slate-400 inline-block"></span>
+                  <span class="typing-dot w-2 h-2 rounded-full bg-slate-400 inline-block"></span>
                 </div>
               </div>
             </div>
 
           </div>
         </div>
-
       </div>
     </section>
 
-    <!-- ===================== LOGO BAR ===================== -->
-    <section class="py-12 border-y border-orange-100 bg-white/40" aria-label="Trusted by leading companies">
+    <!-- ─── Logo Bar ─── -->
+    <section class="bg-base-900/50 border-y border-base-700/50 py-12" aria-labelledby="logo-bar-label">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <p class="text-center text-sm font-medium text-stone-400 mb-8 uppercase tracking-widest">Trusted by teams at</p>
-        <div class="flex flex-wrap items-center justify-center gap-x-12 gap-y-6 stagger">
-          <span class="fade-in text-2xl font-bold text-stone-300 hover:text-stone-500 transition-colors duration-300 cursor-default select-none">Vercel</span>
-          <span class="fade-in text-2xl font-bold text-stone-300 hover:text-stone-500 transition-colors duration-300 cursor-default select-none">Stripe</span>
-          <span class="fade-in text-2xl font-bold text-stone-300 hover:text-stone-500 transition-colors duration-300 cursor-default select-none">Linear</span>
-          <span class="fade-in text-2xl font-bold text-stone-300 hover:text-stone-500 transition-colors duration-300 cursor-default select-none">Notion</span>
-          <span class="fade-in text-2xl font-bold text-stone-300 hover:text-stone-500 transition-colors duration-300 cursor-default select-none">Figma</span>
-          <span class="fade-in text-2xl font-bold text-stone-300 hover:text-stone-500 transition-colors duration-300 cursor-default select-none">Supabase</span>
+        <p id="logo-bar-label" class="text-xs uppercase tracking-widest text-slate-500 mb-6 text-center">Trusted by teams at</p>
+        <div class="fade-in stagger flex flex-wrap items-center justify-center gap-8 sm:gap-12">
+          <span class="text-lg font-bold text-slate-600 hover:text-slate-200 transition-colors cursor-default">Vercel</span>
+          <span class="text-lg font-bold text-slate-600 hover:text-slate-200 transition-colors cursor-default">Stripe</span>
+          <span class="text-lg font-bold text-slate-600 hover:text-slate-200 transition-colors cursor-default">Linear</span>
+          <span class="text-lg font-bold text-slate-600 hover:text-slate-200 transition-colors cursor-default">Notion</span>
+          <span class="text-lg font-bold text-slate-600 hover:text-slate-200 transition-colors cursor-default">Figma</span>
+          <span class="text-lg font-bold text-slate-600 hover:text-slate-200 transition-colors cursor-default">Supabase</span>
         </div>
       </div>
     </section>
 
-    <!-- ===================== FEATURES SECTION ===================== -->
-    <section id="features" class="py-20 sm:py-28">
+    <!-- ─── Features Section ─── -->
+    <section id="features" class="py-24 sm:py-32" aria-labelledby="features-heading">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <!-- Section heading -->
-        <div class="text-center">
-          <h2 class="text-3xl sm:text-4xl font-bold text-stone-800 mb-4">Everything your team needs</h2>
-          <p class="text-lg text-stone-500 max-w-2xl mx-auto mb-16">Stop juggling five different apps. LinkHub replaces your scattered tools with one organized workspace.</p>
+        <div class="text-center mb-16 fade-up">
+          <h2 id="features-heading" class="font-display text-3xl sm:text-4xl font-bold text-teal-50 mb-4">
+            Everything your team needs
+          </h2>
+          <p class="text-slate-400 text-lg max-w-2xl mx-auto">
+            Replace scattered tools with one platform your whole team will love.
+          </p>
         </div>
 
-        <!-- Feature cards: 2x2 grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto stagger">
+        <!-- Features grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 fade-up stagger">
 
           <!-- Card 1: Channels & Threads -->
-          <div class="fade-up bg-white/80 rounded-2xl border border-orange-100 shadow-sm p-8">
-            <div class="w-12 h-12 rounded-full bg-coral-100 flex items-center justify-center mb-4">
-              <i data-lucide="message-square" class="w-6 h-6 text-coral-500"></i>
+          <article class="bg-base-800/50 glass rounded-2xl border border-base-700 p-8 hover-lift hover-glow">
+            <div class="w-12 h-12 rounded-full bg-teal-500/10 flex items-center justify-center mb-4" aria-hidden="true">
+              <i data-lucide="message-square" class="w-6 h-6 text-teal-400"></i>
             </div>
-            <h3 class="text-lg font-bold text-stone-800 mb-2">Channels &amp; Threads</h3>
-            <p class="text-stone-500 leading-relaxed">Organize conversations by topic. Threads keep discussions focused without cluttering the main channel.</p>
-          </div>
+            <h3 class="text-xl font-semibold text-teal-50 mb-2">Channels &amp; Threads</h3>
+            <p class="text-slate-400 leading-relaxed">
+              Organize conversations by topic. Threads keep discussions focused without cluttering the main channel.
+            </p>
+          </article>
 
           <!-- Card 2: Video Huddles -->
-          <div class="fade-up bg-white/80 rounded-2xl border border-orange-100 shadow-sm p-8">
-            <div class="w-12 h-12 rounded-full bg-coral-100 flex items-center justify-center mb-4">
-              <i data-lucide="video" class="w-6 h-6 text-coral-500"></i>
+          <article class="bg-base-800/50 glass rounded-2xl border border-base-700 p-8 hover-lift hover-glow">
+            <div class="w-12 h-12 rounded-full bg-teal-500/10 flex items-center justify-center mb-4" aria-hidden="true">
+              <i data-lucide="video" class="w-6 h-6 text-teal-400"></i>
             </div>
-            <h3 class="text-lg font-bold text-stone-800 mb-2">Video Huddles</h3>
-            <p class="text-stone-500 leading-relaxed">Jump into a quick face-to-face with one click. No scheduling, no meeting links.</p>
-          </div>
+            <h3 class="text-xl font-semibold text-teal-50 mb-2">Video Huddles</h3>
+            <p class="text-slate-400 leading-relaxed">
+              Jump into a quick face-to-face with one click. No scheduling, no meeting links.
+            </p>
+          </article>
 
           <!-- Card 3: File Sharing & Search -->
-          <div class="fade-up bg-white/80 rounded-2xl border border-orange-100 shadow-sm p-8">
-            <div class="w-12 h-12 rounded-full bg-coral-100 flex items-center justify-center mb-4">
-              <i data-lucide="file-search" class="w-6 h-6 text-coral-500"></i>
+          <article class="bg-base-800/50 glass rounded-2xl border border-base-700 p-8 hover-lift hover-glow">
+            <div class="w-12 h-12 rounded-full bg-teal-500/10 flex items-center justify-center mb-4" aria-hidden="true">
+              <i data-lucide="file-search" class="w-6 h-6 text-teal-400"></i>
             </div>
-            <h3 class="text-lg font-bold text-stone-800 mb-2">File Sharing &amp; Search</h3>
-            <p class="text-stone-500 leading-relaxed">Drop files into any conversation. Find anything instantly with full-text search across your entire workspace.</p>
-          </div>
+            <h3 class="text-xl font-semibold text-teal-50 mb-2">File Sharing &amp; Search</h3>
+            <p class="text-slate-400 leading-relaxed">
+              Drop files into any conversation. Find anything instantly with full-text search across your entire workspace.
+            </p>
+          </article>
 
           <!-- Card 4: Integrations -->
-          <div class="fade-up bg-white/80 rounded-2xl border border-orange-100 shadow-sm p-8">
-            <div class="w-12 h-12 rounded-full bg-coral-100 flex items-center justify-center mb-4">
-              <i data-lucide="puzzle" class="w-6 h-6 text-coral-500"></i>
+          <article class="bg-base-800/50 glass rounded-2xl border border-base-700 p-8 hover-lift hover-glow">
+            <div class="w-12 h-12 rounded-full bg-teal-500/10 flex items-center justify-center mb-4" aria-hidden="true">
+              <i data-lucide="puzzle" class="w-6 h-6 text-teal-400"></i>
             </div>
-            <h3 class="text-lg font-bold text-stone-800 mb-2">Integrations</h3>
-            <p class="text-stone-500 leading-relaxed">Connect the tools you already use — GitHub, Figma, Google Drive, and 200+ more.</p>
-          </div>
+            <h3 class="text-xl font-semibold text-teal-50 mb-2">Integrations</h3>
+            <p class="text-slate-400 leading-relaxed">
+              Connect the tools you already use — GitHub, Figma, Google Drive, and 200+ more.
+            </p>
+          </article>
 
         </div>
       </div>
     </section>
 
-    <!-- ===================== HOW IT WORKS SECTION ===================== -->
-    <section id="how-it-works" class="py-20 sm:py-28 bg-white/40">
+    <!-- ─── Product Showcase ─── -->
+    <section id="showcase" class="py-24 sm:py-32" aria-labelledby="showcase-heading">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <!-- Section heading -->
-        <div class="text-center">
-          <h2 class="text-3xl sm:text-4xl font-bold text-stone-800 mb-4">Up and running in minutes</h2>
-          <p class="text-lg text-stone-500 max-w-2xl mx-auto mb-16">No complex setup. No training sessions. Just three simple steps to transform how your team communicates.</p>
+        <div class="text-center mb-12 fade-up">
+          <h2 id="showcase-heading" class="font-display text-3xl sm:text-4xl font-bold text-teal-50 mb-4">
+            See LinkHub in action
+          </h2>
+          <p class="text-slate-400 text-lg max-w-2xl mx-auto">
+            A workspace designed around how your team actually communicates.
+          </p>
         </div>
 
-        <!-- Steps grid with connector line -->
-        <div class="relative">
-          <!-- Decorative connector line (desktop only) -->
-          <div class="hidden md:block absolute border-t-2 border-dashed border-orange-200" style="top: 1.25rem; left: 16.666%; right: 16.666%;"></div>
+        <!-- Browser chrome frame -->
+        <div class="scale-in bg-base-800 border border-base-700 rounded-2xl shadow-2xl shadow-teal-500/10 overflow-hidden mb-8">
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-5xl mx-auto stagger">
-
-            <!-- Step 1 -->
-            <div class="fade-up text-center">
-              <div class="w-10 h-10 rounded-full bg-coral-500 text-white font-bold flex items-center justify-center mx-auto mb-6 relative z-10">1</div>
-              <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&h=400&fit=crop" alt="Laptop on a desk" class="rounded-xl aspect-video object-cover w-full mb-6 shadow-md" loading="lazy">
-              <h3 class="text-lg font-bold text-stone-800 mb-2">Create your workspace</h3>
-              <p class="text-stone-500">Sign up in 30 seconds. Invite your team with a single link.</p>
+          <!-- Browser top bar -->
+          <div class="flex items-center gap-3 px-4 py-3 bg-base-900 border-b border-base-700">
+            <div class="flex items-center gap-1.5" aria-hidden="true">
+              <div class="w-3 h-3 rounded-full bg-red-400"></div>
+              <div class="w-3 h-3 rounded-full bg-amber-400"></div>
+              <div class="w-3 h-3 rounded-full bg-green-400"></div>
             </div>
-
-            <!-- Step 2 -->
-            <div class="fade-up text-center">
-              <div class="w-10 h-10 rounded-full bg-coral-500 text-white font-bold flex items-center justify-center mx-auto mb-6 relative z-10">2</div>
-              <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&h=400&fit=crop" alt="Team collaborating around a screen" class="rounded-xl aspect-video object-cover w-full mb-6 shadow-md" loading="lazy">
-              <h3 class="text-lg font-bold text-stone-800 mb-2">Start conversations</h3>
-              <p class="text-stone-500">Create channels for projects, teams, or topics. Everything stays organized.</p>
+            <div class="flex-1 flex justify-center">
+              <div class="bg-base-800 border border-base-700 rounded-lg px-4 py-1.5 text-xs text-slate-500 font-mono max-w-xs w-full text-center">
+                app.linkhub.io/workspace
+              </div>
             </div>
+          </div>
 
-            <!-- Step 3 -->
-            <div class="fade-up text-center">
-              <div class="w-10 h-10 rounded-full bg-coral-500 text-white font-bold flex items-center justify-center mx-auto mb-6 relative z-10">3</div>
-              <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=600&h=400&fit=crop" alt="Person smiling at their screen" class="rounded-xl aspect-video object-cover w-full mb-6 shadow-md" loading="lazy">
-              <h3 class="text-lg font-bold text-stone-800 mb-2">Get things done</h3>
-              <p class="text-stone-500">Decisions happen faster when context is always at your fingertips.</p>
-            </div>
+          <!-- App chrome -->
+          <div class="flex min-h-[420px]">
+
+            <!-- Left sidebar: channel list -->
+            <aside class="hidden sm:block w-48 border-r border-base-700 p-4 flex-shrink-0" aria-label="Channel list">
+              <p class="text-xs uppercase tracking-widest text-slate-500 mb-3">Channels</p>
+              <ul class="flex flex-col gap-1" role="list">
+                <li>
+                  <a href="#" class="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-teal-500/10 text-teal-400 text-sm font-medium" aria-current="page">
+                    <span aria-hidden="true">#</span> general
+                  </a>
+                </li>
+                <li>
+                  <a href="#" class="flex items-center gap-2 px-2 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-base-700/50 text-sm transition-colors">
+                    <span aria-hidden="true">#</span> design
+                  </a>
+                </li>
+                <li>
+                  <a href="#" class="flex items-center gap-2 px-2 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-base-700/50 text-sm transition-colors">
+                    <span aria-hidden="true">#</span> engineering
+                  </a>
+                </li>
+                <li>
+                  <a href="#" class="flex items-center gap-2 px-2 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-base-700/50 text-sm transition-colors">
+                    <span aria-hidden="true">#</span> random
+                  </a>
+                </li>
+              </ul>
+            </aside>
+
+            <!-- Main chat area -->
+            <main class="flex-1 p-4 sm:p-6 flex flex-col gap-5 overflow-y-auto" aria-label="Chat messages">
+
+              <!-- Message 1: Sarah Chen -->
+              <article class="flex items-start gap-3">
+                <img
+                  src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face"
+                  alt="Sarah Chen's avatar"
+                  class="w-8 h-8 rounded-full object-cover flex-shrink-0 mt-0.5"
+                  loading="lazy"
+                >
+                <div>
+                  <div class="flex items-baseline gap-2 mb-1">
+                    <span class="text-sm font-semibold text-teal-50">Sarah Chen</span>
+                    <span class="text-xs text-slate-500">10:32 AM</span>
+                  </div>
+                  <p class="text-sm text-slate-300">Just pushed the final mockups for the onboarding flow. Check the #design channel for the Figma link.</p>
+                </div>
+              </article>
+
+              <!-- Message 2: Alex Rivera with reaction -->
+              <article class="flex items-start gap-3">
+                <img
+                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face"
+                  alt="Alex Rivera's avatar"
+                  class="w-8 h-8 rounded-full object-cover flex-shrink-0 mt-0.5"
+                  loading="lazy"
+                >
+                <div>
+                  <div class="flex items-baseline gap-2 mb-1">
+                    <span class="text-sm font-semibold text-teal-50">Alex Rivera</span>
+                    <span class="text-xs text-slate-500">10:34 AM</span>
+                  </div>
+                  <p class="text-sm text-slate-300 mb-2">These look great! I'll start implementing the first screen today.</p>
+                  <!-- Reaction badge (no emoji — icon + count) -->
+                  <span class="inline-flex items-center gap-1 bg-teal-500/10 border border-teal-500/20 text-teal-400 text-xs font-medium px-2 py-0.5 rounded-full" aria-label="3 thumbs up reactions">
+                    <i data-lucide="thumbs-up" class="w-3 h-3" aria-hidden="true"></i>
+                    3
+                  </span>
+                </div>
+              </article>
+
+              <!-- Message 3: Priya Patel with thread indicator -->
+              <article class="flex items-start gap-3">
+                <img
+                  src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face"
+                  alt="Priya Patel's avatar"
+                  class="w-8 h-8 rounded-full object-cover flex-shrink-0 mt-0.5"
+                  loading="lazy"
+                >
+                <div>
+                  <div class="flex items-baseline gap-2 mb-1">
+                    <span class="text-sm font-semibold text-teal-50">Priya Patel</span>
+                    <span class="text-xs text-slate-500">10:36 AM</span>
+                  </div>
+                  <p class="text-sm text-slate-300 mb-2">Should we sync on the API schema before you start? I have some changes to the user model.</p>
+                  <button class="inline-flex items-center gap-1.5 text-xs text-teal-400 hover:text-teal-300 font-medium transition-colors">
+                    <i data-lucide="message-square" class="w-3 h-3" aria-hidden="true"></i>
+                    2 replies
+                  </button>
+                </div>
+              </article>
+
+              <!-- Message 4: Marcus Thompson with video icon -->
+              <article class="flex items-start gap-3">
+                <img
+                  src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face"
+                  alt="Marcus Thompson's avatar"
+                  class="w-8 h-8 rounded-full object-cover flex-shrink-0 mt-0.5"
+                  loading="lazy"
+                >
+                <div>
+                  <div class="flex items-baseline gap-2 mb-1">
+                    <span class="text-sm font-semibold text-teal-50">Marcus Thompson</span>
+                    <span class="text-xs text-slate-500">10:38 AM</span>
+                  </div>
+                  <p class="text-sm text-slate-300 inline-flex items-center gap-1.5 flex-wrap">
+                    Hopping into a huddle in #engineering if anyone wants to join.
+                    <i data-lucide="video" class="w-4 h-4 text-teal-400 inline-block" aria-label="video huddle"></i>
+                  </p>
+                </div>
+              </article>
+
+            </main>
+
+            <!-- Right sidebar: Thread panel hint -->
+            <aside class="hidden lg:block w-48 border-l border-base-700 p-4 flex-shrink-0 opacity-60" aria-label="Thread panel">
+              <p class="text-xs uppercase tracking-widest text-slate-500 mb-3">Thread</p>
+              <div class="flex items-start gap-2">
+                <img
+                  src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face"
+                  alt="Priya Patel's avatar"
+                  class="w-6 h-6 rounded-full object-cover flex-shrink-0 mt-0.5"
+                  loading="lazy"
+                >
+                <p class="text-xs text-slate-400 leading-relaxed">Should we sync on the API schema before you start?</p>
+              </div>
+            </aside>
 
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ===================== TESTIMONIALS SECTION ===================== -->
-    <section id="testimonials" class="py-20 sm:py-28">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        <!-- Section heading -->
-        <div class="text-center">
-          <h2 class="text-3xl sm:text-4xl font-bold text-stone-800 mb-16">Teams love LinkHub</h2>
-        </div>
-
-        <!-- Testimonial cards: grid on desktop -->
-        <div class="hidden md:grid md:grid-cols-3 gap-6 max-w-5xl mx-auto stagger">
-
-          <!-- Testimonial 1 -->
-          <div class="fade-up bg-white rounded-2xl shadow-sm border border-orange-100 p-8 flex flex-col">
-            <div class="flex gap-1 mb-4">
-              <i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>
-            </div>
-            <p class="text-stone-600 italic leading-relaxed mb-6">"LinkHub replaced three tools for us overnight. Our team actually enjoys communicating now — threaded conversations changed everything."</p>
-            <div class="border-t border-orange-100 pt-4 mt-auto">
-              <div class="flex items-center gap-3">
-                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=96&h=96&fit=crop&crop=face" alt="Sarah Chen" class="w-12 h-12 rounded-full object-cover" loading="lazy">
-                <div>
-                  <p class="font-bold text-stone-800 text-sm">Sarah Chen</p>
-                  <p class="text-stone-400 text-sm">Head of Product, Aura Labs</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Testimonial 2 -->
-          <div class="fade-up bg-white rounded-2xl shadow-sm border border-orange-100 p-8 flex flex-col">
-            <div class="flex gap-1 mb-4">
-              <i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>
-            </div>
-            <p class="text-stone-600 italic leading-relaxed mb-6">"The video huddles feature is magic. No more 'let me schedule a meeting' — just click and talk. Our remote team has never been more connected."</p>
-            <div class="border-t border-orange-100 pt-4 mt-auto">
-              <div class="flex items-center gap-3">
-                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=96&h=96&fit=crop&crop=face" alt="Marcus Rodriguez" class="w-12 h-12 rounded-full object-cover" loading="lazy">
-                <div>
-                  <p class="font-bold text-stone-800 text-sm">Marcus Rodriguez</p>
-                  <p class="text-stone-400 text-sm">Engineering Lead, Baseform</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Testimonial 3 -->
-          <div class="fade-up bg-white rounded-2xl shadow-sm border border-orange-100 p-8 flex flex-col">
-            <div class="flex gap-1 mb-4">
-              <i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>
-            </div>
-            <p class="text-stone-600 italic leading-relaxed mb-6">"We moved from Slack and haven't looked back. The file search alone saves us hours every week. Everything is right where you need it."</p>
-            <div class="border-t border-orange-100 pt-4 mt-auto">
-              <div class="flex items-center gap-3">
-                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=96&h=96&fit=crop&crop=face" alt="Emily Nakamura" class="w-12 h-12 rounded-full object-cover" loading="lazy">
-                <div>
-                  <p class="font-bold text-stone-800 text-sm">Emily Nakamura</p>
-                  <p class="text-stone-400 text-sm">Operations Director, Clearpath</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Mobile horizontal scroll version -->
-        <div class="md:hidden flex overflow-x-auto snap-x snap-mandatory gap-6 pb-4 stagger">
-
-          <!-- Testimonial 1 (mobile) -->
-          <div class="fade-up snap-center min-w-[85vw] sm:min-w-0 bg-white rounded-2xl shadow-sm border border-orange-100 p-8 flex flex-col">
-            <div class="flex gap-1 mb-4">
-              <i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>
-            </div>
-            <p class="text-stone-600 italic leading-relaxed mb-6">"LinkHub replaced three tools for us overnight. Our team actually enjoys communicating now — threaded conversations changed everything."</p>
-            <div class="border-t border-orange-100 pt-4 mt-auto">
-              <div class="flex items-center gap-3">
-                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=96&h=96&fit=crop&crop=face" alt="Sarah Chen" class="w-12 h-12 rounded-full object-cover" loading="lazy">
-                <div>
-                  <p class="font-bold text-stone-800 text-sm">Sarah Chen</p>
-                  <p class="text-stone-400 text-sm">Head of Product, Aura Labs</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Testimonial 2 (mobile) -->
-          <div class="fade-up snap-center min-w-[85vw] sm:min-w-0 bg-white rounded-2xl shadow-sm border border-orange-100 p-8 flex flex-col">
-            <div class="flex gap-1 mb-4">
-              <i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>
-            </div>
-            <p class="text-stone-600 italic leading-relaxed mb-6">"The video huddles feature is magic. No more 'let me schedule a meeting' — just click and talk. Our remote team has never been more connected."</p>
-            <div class="border-t border-orange-100 pt-4 mt-auto">
-              <div class="flex items-center gap-3">
-                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=96&h=96&fit=crop&crop=face" alt="Marcus Rodriguez" class="w-12 h-12 rounded-full object-cover" loading="lazy">
-                <div>
-                  <p class="font-bold text-stone-800 text-sm">Marcus Rodriguez</p>
-                  <p class="text-stone-400 text-sm">Engineering Lead, Baseform</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Testimonial 3 (mobile) -->
-          <div class="fade-up snap-center min-w-[85vw] sm:min-w-0 bg-white rounded-2xl shadow-sm border border-orange-100 p-8 flex flex-col">
-            <div class="flex gap-1 mb-4">
-              <i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>
-            </div>
-            <p class="text-stone-600 italic leading-relaxed mb-6">"We moved from Slack and haven't looked back. The file search alone saves us hours every week. Everything is right where you need it."</p>
-            <div class="border-t border-orange-100 pt-4 mt-auto">
-              <div class="flex items-center gap-3">
-                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=96&h=96&fit=crop&crop=face" alt="Emily Nakamura" class="w-12 h-12 rounded-full object-cover" loading="lazy">
-                <div>
-                  <p class="font-bold text-stone-800 text-sm">Emily Nakamura</p>
-                  <p class="text-stone-400 text-sm">Operations Director, Clearpath</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
+        <!-- Callout pills -->
+        <div class="fade-up stagger flex flex-wrap justify-center gap-3">
+          <span class="bg-teal-500/10 text-teal-400 text-sm font-medium px-4 py-2 rounded-full border border-teal-500/20">Threaded replies</span>
+          <span class="bg-teal-500/10 text-teal-400 text-sm font-medium px-4 py-2 rounded-full border border-teal-500/20">Rich reactions</span>
+          <span class="bg-teal-500/10 text-teal-400 text-sm font-medium px-4 py-2 rounded-full border border-teal-500/20">Instant search</span>
         </div>
 
       </div>
     </section>
-
-    <!-- ==================== PRICING ==================== -->
-    <section id="pricing" class="py-20 sm:py-28 bg-white/40">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h2 class="text-3xl sm:text-4xl font-bold text-stone-800 mb-4">Simple, transparent pricing</h2>
-        <p class="text-lg text-stone-500 max-w-2xl mx-auto mb-16">Start free, upgrade when you're ready. No surprises.</p>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto items-start stagger">
-
-          <!-- Free Tier -->
-          <div class="fade-up bg-white rounded-2xl border border-orange-100 p-8">
-            <p class="text-lg font-bold text-stone-800">Free</p>
-            <p class="text-4xl font-bold text-stone-800 mt-2">$0<span class="text-base font-normal text-stone-400">/month</span></p>
-            <p class="text-stone-500 mt-2 mb-6">Perfect for small teams getting started</p>
-            <ul class="space-y-3">
-              <li class="flex items-center gap-3">
-                <i data-lucide="check" class="w-5 h-5 text-coral-500 flex-shrink-0"></i>
-                <span class="text-stone-600 text-sm">Up to 10 members</span>
-              </li>
-              <li class="flex items-center gap-3">
-                <i data-lucide="check" class="w-5 h-5 text-coral-500 flex-shrink-0"></i>
-                <span class="text-stone-600 text-sm">Basic channels & threads</span>
-              </li>
-              <li class="flex items-center gap-3">
-                <i data-lucide="check" class="w-5 h-5 text-coral-500 flex-shrink-0"></i>
-                <span class="text-stone-600 text-sm">5GB file storage</span>
-              </li>
-              <li class="flex items-center gap-3">
-                <i data-lucide="check" class="w-5 h-5 text-coral-500 flex-shrink-0"></i>
-                <span class="text-stone-600 text-sm">Community support</span>
-              </li>
-            </ul>
-            <a href="#" class="w-full mt-8 block px-6 py-3 rounded-xl border-2 border-orange-200 text-stone-700 font-semibold hover:bg-orange-50 transition-colors text-center">Get Started</a>
-          </div>
-
-          <!-- Pro Tier (Highlighted) -->
-          <div class="fade-up bg-white rounded-2xl border-2 border-coral-500 p-8 shadow-xl shadow-coral-500/10 md:scale-105 relative">
-            <span class="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-amber-400 text-stone-800 text-xs font-bold rounded-full uppercase tracking-wide">Most Popular</span>
-            <p class="text-lg font-bold text-stone-800">Pro</p>
-            <p class="text-4xl font-bold text-stone-800 mt-2">$8<span class="text-base font-normal text-stone-400">/user/month</span></p>
-            <p class="text-stone-500 mt-2 mb-6">For growing teams that need more power</p>
-            <ul class="space-y-3">
-              <li class="flex items-center gap-3">
-                <i data-lucide="check" class="w-5 h-5 text-coral-500 flex-shrink-0"></i>
-                <span class="text-stone-600 text-sm">Unlimited members</span>
-              </li>
-              <li class="flex items-center gap-3">
-                <i data-lucide="check" class="w-5 h-5 text-coral-500 flex-shrink-0"></i>
-                <span class="text-stone-600 text-sm">Video huddles</span>
-              </li>
-              <li class="flex items-center gap-3">
-                <i data-lucide="check" class="w-5 h-5 text-coral-500 flex-shrink-0"></i>
-                <span class="text-stone-600 text-sm">100GB storage</span>
-              </li>
-              <li class="flex items-center gap-3">
-                <i data-lucide="check" class="w-5 h-5 text-coral-500 flex-shrink-0"></i>
-                <span class="text-stone-600 text-sm">Priority support</span>
-              </li>
-              <li class="flex items-center gap-3">
-                <i data-lucide="check" class="w-5 h-5 text-coral-500 flex-shrink-0"></i>
-                <span class="text-stone-600 text-sm">Advanced integrations</span>
-              </li>
-            </ul>
-            <a href="#" class="w-full mt-8 block px-6 py-3 rounded-xl bg-coral-500 hover:bg-coral-600 text-white font-semibold transition-colors text-center">Start 14-Day Trial</a>
-          </div>
-
-          <!-- Enterprise Tier -->
-          <div class="fade-up bg-white rounded-2xl border border-orange-100 p-8">
-            <p class="text-lg font-bold text-stone-800">Enterprise</p>
-            <p class="text-4xl font-bold text-stone-800 mt-2">Custom</p>
-            <p class="text-stone-500 mt-2 mb-6">For organizations with advanced needs</p>
-            <ul class="space-y-3">
-              <li class="flex items-center gap-3">
-                <i data-lucide="check" class="w-5 h-5 text-coral-500 flex-shrink-0"></i>
-                <span class="text-stone-600 text-sm">Everything in Pro</span>
-              </li>
-              <li class="flex items-center gap-3">
-                <i data-lucide="check" class="w-5 h-5 text-coral-500 flex-shrink-0"></i>
-                <span class="text-stone-600 text-sm">SSO & SAML</span>
-              </li>
-              <li class="flex items-center gap-3">
-                <i data-lucide="check" class="w-5 h-5 text-coral-500 flex-shrink-0"></i>
-                <span class="text-stone-600 text-sm">Audit logs</span>
-              </li>
-              <li class="flex items-center gap-3">
-                <i data-lucide="check" class="w-5 h-5 text-coral-500 flex-shrink-0"></i>
-                <span class="text-stone-600 text-sm">Dedicated account manager</span>
-              </li>
-              <li class="flex items-center gap-3">
-                <i data-lucide="check" class="w-5 h-5 text-coral-500 flex-shrink-0"></i>
-                <span class="text-stone-600 text-sm">99.99% SLA</span>
-              </li>
-              <li class="flex items-center gap-3">
-                <i data-lucide="check" class="w-5 h-5 text-coral-500 flex-shrink-0"></i>
-                <span class="text-stone-600 text-sm">Custom integrations</span>
-              </li>
-            </ul>
-            <a href="#" class="w-full mt-8 block px-6 py-3 rounded-xl border-2 border-orange-200 text-stone-700 font-semibold hover:bg-orange-50 transition-colors text-center">Contact Sales</a>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== FAQ ==================== -->
-    <section class="py-20 sm:py-28">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h2 class="text-3xl sm:text-4xl font-bold text-stone-800 mb-4">Frequently asked questions</h2>
-        <p class="text-lg text-stone-500 max-w-2xl mx-auto mb-16">Got questions? We've got answers.</p>
-
-        <div class="max-w-3xl mx-auto">
-
-          <!-- FAQ 1 -->
-          <div class="border-b border-orange-100">
-            <button data-faq class="w-full flex items-center justify-between py-5 text-left cursor-pointer group">
-              <span class="font-bold text-stone-800 group-hover:text-coral-500 transition-colors">Is there a free trial?</span>
-              <i data-lucide="chevron-down" class="w-5 h-5 text-stone-400 transition-transform duration-300 flex-shrink-0"></i>
-            </button>
-            <div class="hidden pb-5 text-stone-500 leading-relaxed">Our Free plan is free forever — no credit card required. If you want to try Pro features, you get a full 14-day trial, also with no credit card needed.</div>
-          </div>
-
-          <!-- FAQ 2 -->
-          <div class="border-b border-orange-100">
-            <button data-faq class="w-full flex items-center justify-between py-5 text-left cursor-pointer group">
-              <span class="font-bold text-stone-800 group-hover:text-coral-500 transition-colors">Can I import from Slack?</span>
-              <i data-lucide="chevron-down" class="w-5 h-5 text-stone-400 transition-transform duration-300 flex-shrink-0"></i>
-            </button>
-            <div class="hidden pb-5 text-stone-500 leading-relaxed">Yes! Our one-click Slack import brings over your channels, message history, and files. Most teams are fully migrated within an hour.</div>
-          </div>
-
-          <!-- FAQ 3 -->
-          <div class="border-b border-orange-100">
-            <button data-faq class="w-full flex items-center justify-between py-5 text-left cursor-pointer group">
-              <span class="font-bold text-stone-800 group-hover:text-coral-500 transition-colors">How secure is LinkHub?</span>
-              <i data-lucide="chevron-down" class="w-5 h-5 text-stone-400 transition-transform duration-300 flex-shrink-0"></i>
-            </button>
-            <div class="hidden pb-5 text-stone-500 leading-relaxed">Security is our top priority. All messages are encrypted end-to-end, we're SOC 2 Type II certified, and we're fully GDPR compliant.</div>
-          </div>
-
-          <!-- FAQ 4 -->
-          <div class="border-b border-orange-100">
-            <button data-faq class="w-full flex items-center justify-between py-5 text-left cursor-pointer group">
-              <span class="font-bold text-stone-800 group-hover:text-coral-500 transition-colors">What integrations do you support?</span>
-              <i data-lucide="chevron-down" class="w-5 h-5 text-stone-400 transition-transform duration-300 flex-shrink-0"></i>
-            </button>
-            <div class="hidden pb-5 text-stone-500 leading-relaxed">We support 200+ integrations including GitHub, Figma, Google Drive, Jira, and more. Plus, our public API lets you build custom integrations.</div>
-          </div>
-
-          <!-- FAQ 5 -->
-          <div class="border-b border-orange-100">
-            <button data-faq class="w-full flex items-center justify-between py-5 text-left cursor-pointer group">
-              <span class="font-bold text-stone-800 group-hover:text-coral-500 transition-colors">Can I use LinkHub on mobile?</span>
-              <i data-lucide="chevron-down" class="w-5 h-5 text-stone-400 transition-transform duration-300 flex-shrink-0"></i>
-            </button>
-            <div class="hidden pb-5 text-stone-500 leading-relaxed">Absolutely. We have native iOS and Android apps with full feature parity. Everything syncs in real time across all your devices.</div>
-          </div>
-
-          <!-- FAQ 6 -->
-          <div class="border-b border-orange-100">
-            <button data-faq class="w-full flex items-center justify-between py-5 text-left cursor-pointer group">
-              <span class="font-bold text-stone-800 group-hover:text-coral-500 transition-colors">How does billing work?</span>
-              <i data-lucide="chevron-down" class="w-5 h-5 text-stone-400 transition-transform duration-300 flex-shrink-0"></i>
-            </button>
-            <div class="hidden pb-5 text-stone-500 leading-relaxed">You can pay monthly or annually (save 20% with annual billing). Cancel anytime with no penalties or hidden fees.</div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="bg-orange-50 border-t border-orange-100 py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-2 md:grid-cols-5 gap-8">
-
-        <!-- Column 1: Logo & Tagline -->
-        <div class="md:col-span-2">
-          <a href="#" class="flex items-center gap-2">
-            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <ellipse cx="12" cy="16" rx="7" ry="10" stroke="#F97066" stroke-width="2.5" transform="rotate(-30 12 16)" />
-              <ellipse cx="20" cy="16" rx="7" ry="10" stroke="#F97066" stroke-width="2.5" transform="rotate(30 20 16)" />
-            </svg>
-            <span class="text-xl font-bold text-stone-800">LinkHub</span>
-          </a>
-          <p class="text-stone-400 text-sm mt-3">Your team's favorite place to talk.</p>
-        </div>
-
-        <!-- Column 2: Product -->
-        <div>
-          <h4 class="text-sm font-bold text-stone-800 mb-4 uppercase tracking-wide">Product</h4>
-          <ul class="space-y-3">
-            <li><a href="#" class="text-sm text-stone-500 hover:text-coral-500 transition-colors">Features</a></li>
-            <li><a href="#" class="text-sm text-stone-500 hover:text-coral-500 transition-colors">Pricing</a></li>
-            <li><a href="#" class="text-sm text-stone-500 hover:text-coral-500 transition-colors">Integrations</a></li>
-            <li><a href="#" class="text-sm text-stone-500 hover:text-coral-500 transition-colors">Changelog</a></li>
-          </ul>
-        </div>
-
-        <!-- Column 3: Company -->
-        <div>
-          <h4 class="text-sm font-bold text-stone-800 mb-4 uppercase tracking-wide">Company</h4>
-          <ul class="space-y-3">
-            <li><a href="#" class="text-sm text-stone-500 hover:text-coral-500 transition-colors">About</a></li>
-            <li><a href="#" class="text-sm text-stone-500 hover:text-coral-500 transition-colors">Blog</a></li>
-            <li><a href="#" class="text-sm text-stone-500 hover:text-coral-500 transition-colors">Careers</a></li>
-            <li><a href="#" class="text-sm text-stone-500 hover:text-coral-500 transition-colors">Press</a></li>
-          </ul>
-        </div>
-
-        <!-- Column 4: Resources -->
-        <div>
-          <h4 class="text-sm font-bold text-stone-800 mb-4 uppercase tracking-wide">Resources</h4>
-          <ul class="space-y-3">
-            <li><a href="#" class="text-sm text-stone-500 hover:text-coral-500 transition-colors">Help Center</a></li>
-            <li><a href="#" class="text-sm text-stone-500 hover:text-coral-500 transition-colors">API Docs</a></li>
-            <li><a href="#" class="text-sm text-stone-500 hover:text-coral-500 transition-colors">Community</a></li>
-            <li><a href="#" class="text-sm text-stone-500 hover:text-coral-500 transition-colors">Status</a></li>
-          </ul>
-        </div>
-
-        <!-- Column 5: Legal -->
-        <div>
-          <h4 class="text-sm font-bold text-stone-800 mb-4 uppercase tracking-wide">Legal</h4>
-          <ul class="space-y-3">
-            <li><a href="#" class="text-sm text-stone-500 hover:text-coral-500 transition-colors">Privacy</a></li>
-            <li><a href="#" class="text-sm text-stone-500 hover:text-coral-500 transition-colors">Terms</a></li>
-            <li><a href="#" class="text-sm text-stone-500 hover:text-coral-500 transition-colors">Security</a></li>
-            <li><a href="#" class="text-sm text-stone-500 hover:text-coral-500 transition-colors">Cookies</a></li>
-          </ul>
-        </div>
-
-      </div>
-
-      <!-- Bottom Bar -->
-      <div class="border-t border-orange-100 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <p class="text-sm text-stone-400">&copy; 2026 LinkHub. All rights reserved.</p>
-        <div class="flex items-center gap-4">
-          <a href="#" aria-label="Twitter"><i data-lucide="twitter" class="w-5 h-5 text-stone-400 hover:text-coral-500 transition-colors"></i></a>
-          <a href="#" aria-label="GitHub"><i data-lucide="github" class="w-5 h-5 text-stone-400 hover:text-coral-500 transition-colors"></i></a>
-          <a href="#" aria-label="LinkedIn"><i data-lucide="linkedin" class="w-5 h-5 text-stone-400 hover:text-coral-500 transition-colors"></i></a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    // Step 1: Initialize Lucide icons
-    lucide.createIcons();
-
-    // Step 2: Scroll-triggered animation observer
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-    document.querySelectorAll('.fade-up, .fade-in, .scale-in').forEach(el => observer.observe(el));
-
-    // Step 3: Mobile menu toggle
-    const menuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-
-    menuBtn.addEventListener('click', () => {
-      const isOpen = !mobileMenu.classList.contains('hidden');
-      mobileMenu.classList.toggle('hidden');
-      menuBtn.setAttribute('aria-expanded', String(!isOpen));
-      // Swap hamburger/X icon
-      const iconName = isOpen ? 'menu' : 'x';
-      const icon = document.createElement('i');
-      icon.setAttribute('data-lucide', iconName);
-      icon.className = 'w-6 h-6 text-stone-700';
-      menuBtn.querySelector('svg').replaceWith(icon);
-      lucide.createIcons({ nodes: [menuBtn] });
-    });
-
-    document.querySelectorAll('.mobile-link').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
-        menuBtn.setAttribute('aria-expanded', 'false');
-      });
-    });
-
-    // Step 4: FAQ accordion toggle
-    document.querySelectorAll('[data-faq]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const answer = btn.nextElementSibling;
-        const chevron = btn.querySelector('svg');
-        const isOpen = !answer.classList.contains('hidden');
-
-        // Close all others
-        document.querySelectorAll('[data-faq]').forEach(otherBtn => {
-          otherBtn.nextElementSibling.classList.add('hidden');
-          const otherChevron = otherBtn.querySelector('svg');
-          if (otherChevron) otherChevron.style.removeProperty('transform');
-        });
-
-        if (!isOpen) {
-          answer.classList.remove('hidden');
-          if (chevron) chevron.style.transform = 'rotate(180deg)';
-        } else {
-          answer.classList.add('hidden');
-          if (chevron) chevron.style.removeProperty('transform');
-        }
-      });
-    });
-
-    // Step 5: Navbar shadow on scroll
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 50) {
-        navbar.classList.add('shadow-xl');
-        navbar.classList.remove('shadow-lg');
-      } else {
-        navbar.classList.remove('shadow-xl');
-        navbar.classList.add('shadow-lg');
-      }
-    }, { passive: true });
-
-    // Step 6: Smooth scroll for anchor links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
-        const href = this.getAttribute('href');
-        if (!href || href === '#') return;
-        const target = document.querySelector(href);
-        if (target) {
-          e.preventDefault();
-          const navHeight = navbar.offsetHeight + 32;
-          const targetPos = target.getBoundingClientRect().top + window.scrollY - navHeight;
-          window.scrollTo({ top: targetPos, behavior: 'smooth' });
-        }
-      });
-    });
-  </script>
-
-</body>
-</html>
