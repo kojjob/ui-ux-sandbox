@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -37,6 +37,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -263,17 +264,177 @@
         linear-gradient(90deg, rgba(45, 212, 191, 0.04) 1px, transparent 1px);
       background-size: 64px 64px;
     }
+
+    /* ─── Light mode overrides ─── */
+    html:not(.dark) body {
+      background-color: #ffffff;
+      color: #1e293b;
+    }
+    html:not(.dark) .bg-base-950 { background-color: #ffffff !important; }
+    html:not(.dark) .bg-base-900 { background-color: #f8fafc !important; }
+    html:not(.dark) .bg-base-800 { background-color: #f1f5f9 !important; }
+    html:not(.dark) .bg-base-800\/50 { background-color: rgba(241,245,249,0.7) !important; }
+    html:not(.dark) .bg-base-900\/50 { background-color: rgba(248,250,252,0.8) !important; }
+    html:not(.dark) .bg-base-900\/80 { background-color: rgba(248,250,252,0.92) !important; }
+    html:not(.dark) .border-base-700 { border-color: #e2e8f0 !important; }
+    html:not(.dark) .border-base-700\/50 { border-color: rgba(226,232,240,0.5) !important; }
+    html:not(.dark) .border-base-700\/60 { border-color: rgba(226,232,240,0.6) !important; }
+    html:not(.dark) .border-base-700\/30 { border-color: rgba(226,232,240,0.3) !important; }
+    html:not(.dark) .text-slate-200 { color: #1e293b !important; }
+    html:not(.dark) .text-slate-300 { color: #334155 !important; }
+    html:not(.dark) .text-slate-400 { color: #64748b !important; }
+    html:not(.dark) .text-slate-500 { color: #94a3b8 !important; }
+    html:not(.dark) .text-teal-50 { color: #0f172a !important; }
+    html:not(.dark) .hover\:text-slate-200:hover { color: #0f172a !important; }
+    html:not(.dark) .hover\:text-white:hover { color: #0f172a !important; }
+    html:not(.dark) ::-webkit-scrollbar-track { background: #f8fafc; }
+    html:not(.dark) ::-webkit-scrollbar-thumb { background: #cbd5e1; }
+    html:not(.dark) .nav-blur { background-color: rgba(248,250,252,0.92); }
+
+    /* ─── Page-load animation ─── */
+    body.page-loading {
+      opacity: 0;
+    }
+    body {
+      transition: opacity 0.8s ease;
+    }
+    .nav-slide {
+      transform: translateY(-20px);
+      opacity: 0;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s,
+                  opacity 0.6s ease 0.3s;
+    }
+    .nav-slide.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .hero-delay {
+      transition-delay: 0.5s !important;
+    }
+
+    /* ─── Video modal ─── */
+    #video-modal {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    #video-modal.open {
+      display: flex;
+      opacity: 1;
+    }
+    #video-modal.closing {
+      opacity: 0;
+    }
+
+    /* ─── Pricing toggle ─── */
+    .pricing-toggle-track {
+      width: 44px;
+      height: 24px;
+      background: #1e293b;
+      border-radius: 12px;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .pricing-toggle-track.active {
+      background: #14b8a6;
+    }
+    .pricing-toggle-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.2s ease;
+    }
+    .pricing-toggle-track.active .pricing-toggle-thumb {
+      transform: translateX(20px);
+    }
+    .price-monthly { display: inline; }
+    .price-annual  { display: none; }
+    .annual-active .price-monthly { display: none; }
+    .annual-active .price-annual  { display: inline; }
+
+    /* ─── Comparison table expandable rows ─── */
+    .compare-detail-row {
+      display: none;
+    }
+    .compare-detail-row.open {
+      display: table-row;
+    }
+    .compare-row {
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+    .compare-row:hover {
+      background-color: rgba(30,41,59,0.3);
+    }
+    html:not(.dark) .compare-row:hover {
+      background-color: rgba(226,232,240,0.4) !important;
+    }
+    .compare-chevron {
+      transition: transform 0.25s ease;
+      display: inline-block;
+    }
+    .compare-chevron.open {
+      transform: rotate(180deg);
+    }
+
+    /* ─── Typewriter ─── */
+    #typewriter-text {
+      display: inline;
+      font-size: 0.875rem;
+      color: #94a3b8;
+    }
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 14px;
+      background: #2dd4bf;
+      margin-left: 1px;
+      vertical-align: middle;
+      animation: blink-cursor 0.7s step-end infinite;
+    }
+    @keyframes blink-cursor {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* ─── Theme toggle button ─── */
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      color: #94a3b8;
+      transition: color 0.2s ease, background-color 0.2s ease;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+    .theme-toggle-btn:hover {
+      color: #e2e8f0;
+      background-color: rgba(30,41,59,0.6);
+    }
+    html:not(.dark) .theme-toggle-btn:hover {
+      color: #1e293b;
+      background-color: rgba(226,232,240,0.6);
+    }
   </style>
 </head>
 
-<body class="bg-base-950 text-slate-200 font-sans antialiased">
+<body class="bg-base-950 text-slate-200 font-sans antialiased page-loading">
 
   <!-- Skip nav -->
   <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[60] focus:bg-teal-500 focus:text-base-950 focus:px-4 focus:py-2 focus:rounded-lg focus:font-semibold">Skip to main content</a>
 
   <!-- ─── Navigation ─── -->
   <header>
-    <nav id="navbar" class="fixed top-4 left-4 right-4 z-50 nav-blur bg-base-900/80 border border-base-700/60 rounded-2xl shadow-lg" aria-label="Main navigation">
+    <nav id="navbar" class="nav-slide fixed top-4 left-4 right-4 z-50 nav-blur bg-base-900/80 border border-base-700/60 rounded-2xl shadow-lg" aria-label="Main navigation">
       <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="flex items-center justify-between h-14">
 
@@ -297,6 +458,13 @@
           <!-- Desktop right actions -->
           <div class="hidden md:flex items-center gap-3">
             <a href="/login" class="text-slate-400 hover:text-slate-200 transition-colors text-sm font-medium px-3 py-2">Log in</a>
+            <button
+              id="theme-toggle"
+              class="theme-toggle-btn"
+              aria-label="Toggle light/dark mode"
+            >
+              <i data-lucide="moon" class="w-4 h-4" id="theme-icon" aria-hidden="true"></i>
+            </button>
             <a href="/signup" class="bg-teal-500 hover:bg-teal-400 text-base-950 font-semibold text-sm px-4 py-2 rounded-xl transition-colors">Get Started Free</a>
           </div>
 
@@ -321,6 +489,14 @@
             <li><a href="#pricing" class="block text-slate-400 hover:text-teal-400 transition-colors px-3 py-2 rounded-lg text-sm font-medium" role="menuitem">Pricing</a></li>
             <li class="pt-2 flex flex-col gap-2">
               <a href="/login" class="text-center text-slate-400 hover:text-slate-200 transition-colors text-sm font-medium px-3 py-2 rounded-lg border border-base-700 hover:bg-base-700/40">Log in</a>
+              <button
+                id="theme-toggle-mobile"
+                class="flex items-center justify-center gap-2 text-slate-400 hover:text-slate-200 transition-colors text-sm font-medium px-3 py-2 rounded-lg border border-base-700 hover:bg-base-700/40"
+                aria-label="Toggle light/dark mode"
+              >
+                <i data-lucide="moon" class="w-4 h-4" id="theme-icon-mobile" aria-hidden="true"></i>
+                <span id="theme-label-mobile">Switch to Light Mode</span>
+              </button>
               <a href="/signup" class="text-center bg-teal-500 hover:bg-teal-400 text-base-950 font-semibold text-sm px-4 py-2 rounded-xl transition-colors">Get Started Free</a>
             </li>
           </ul>
@@ -372,13 +548,14 @@
                 Start Free — No Card Needed
                 <i data-lucide="arrow-right" class="w-5 h-5" aria-hidden="true"></i>
               </a>
-              <a
-                href="#showcase"
+              <button
+                id="open-video-modal"
                 class="inline-flex items-center justify-center gap-2 bg-transparent border border-base-700 hover:border-base-600 text-slate-200 hover:text-white font-semibold text-base px-8 py-4 rounded-2xl transition-all duration-200"
+                aria-haspopup="dialog"
               >
                 <i data-lucide="play" class="w-5 h-5 text-teal-400" aria-hidden="true"></i>
                 Watch a 2-min Demo
-              </a>
+              </button>
             </div>
 
             <!-- Social proof -->
@@ -453,7 +630,7 @@
               </div>
             </div>
 
-            <!-- Card 3: Priya Patel — typing indicator -->
+            <!-- Card 3: Priya Patel — typewriter effect -->
             <div class="float-3 bg-base-800 border border-base-700 rounded-xl p-4 flex items-start gap-3 shadow-lg">
               <img
                 src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face"
@@ -463,10 +640,16 @@
               >
               <div>
                 <p class="text-sm font-semibold text-teal-50 mb-2">Priya Patel</p>
-                <div class="flex items-center gap-1.5" aria-label="Priya is typing">
-                  <span class="typing-dot w-2 h-2 rounded-full bg-slate-400 inline-block"></span>
-                  <span class="typing-dot w-2 h-2 rounded-full bg-slate-400 inline-block"></span>
-                  <span class="typing-dot w-2 h-2 rounded-full bg-slate-400 inline-block"></span>
+                <div id="priya-typing-area" aria-live="polite" aria-label="Priya is typing">
+                  <!-- typewriter or dots rendered by JS -->
+                  <div id="typing-dots" class="flex items-center gap-1.5">
+                    <span class="typing-dot w-2 h-2 rounded-full bg-slate-400 inline-block"></span>
+                    <span class="typing-dot w-2 h-2 rounded-full bg-slate-400 inline-block"></span>
+                    <span class="typing-dot w-2 h-2 rounded-full bg-slate-400 inline-block"></span>
+                  </div>
+                  <div id="typing-message" class="hidden">
+                    <span id="typewriter-text"></span><span class="typing-cursor" aria-hidden="true"></span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -481,12 +664,44 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <p id="logo-bar-label" class="text-xs uppercase tracking-widest text-slate-500 mb-6 text-center">Trusted by teams at</p>
         <div class="fade-in stagger flex flex-wrap items-center justify-center gap-8 sm:gap-12">
-          <span class="text-lg font-bold text-slate-600 hover:text-slate-200 transition-colors cursor-default">Vercel</span>
-          <span class="text-lg font-bold text-slate-600 hover:text-slate-200 transition-colors cursor-default">Stripe</span>
-          <span class="text-lg font-bold text-slate-600 hover:text-slate-200 transition-colors cursor-default">Linear</span>
-          <span class="text-lg font-bold text-slate-600 hover:text-slate-200 transition-colors cursor-default">Notion</span>
-          <span class="text-lg font-bold text-slate-600 hover:text-slate-200 transition-colors cursor-default">Figma</span>
-          <span class="text-lg font-bold text-slate-600 hover:text-slate-200 transition-colors cursor-default">Supabase</span>
+
+          <!-- Vercel: triangle/chevron mark -->
+          <svg class="h-6 sm:h-8 w-auto fill-slate-600 hover:fill-slate-200 transition-colors" role="img" aria-label="Vercel" viewBox="0 0 74 64" xmlns="http://www.w3.org/2000/svg">
+            <path d="M37.0001 0L74.0001 64H0L37.0001 0Z"/>
+          </svg>
+
+          <!-- Stripe: stylised S wordmark -->
+          <svg class="h-6 sm:h-8 w-auto fill-slate-600 hover:fill-slate-200 transition-colors" role="img" aria-label="Stripe" viewBox="0 0 60 25" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5.5 9.8C5.5 8.1 6.9 7.4 9.2 7.4c3.2 0 7.2 1 10.4 2.7V2.6C16.2 1 12.7 0 9.2 0 3.7 0 0 2.9 0 7.7c0 8.5 11.7 7.1 11.7 10.8 0 2-1.7 2.6-4.1 2.6-3.6 0-8.1-1.5-11.7-3.4v7.7C-.1 26.4 4 28 7.6 28c5.8 0 9.8-2.8 9.8-7.8-.1-9.1-11.9-7.5-11.9-10.4zM30 1H22v26h8V1zM42 1h-7l-6.5 26H36l1.1-4.7h6.9L45.1 27h7.5L42 1zm-3.5 16L41 7l2.5 10h-5zM56 1h-7v26h7V1z"/>
+          </svg>
+
+          <!-- Linear: circle with line -->
+          <svg class="h-6 sm:h-8 w-auto fill-slate-600 hover:fill-slate-200 transition-colors" role="img" aria-label="Linear" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1.22541 61.5228c-.2225-.9485.90748-1.5459 1.59638-.857L39.3342 97.1782c.6889.6889.0915 1.8189-.857 1.5964C20.0515 94.5 5.5 79.9485 1.22541 61.5228zM.00189 46.8891c-.01764 1.1566 1.39045 1.7338 2.22635.8979L52.2108 97.7718c.8359.8359.2587 2.2438-.8979 2.2264C23.7734 99.5 .5 76.2266.00189 46.8891zM5.35756 32.2681c-.44273 1.0598.50766 2.1151 1.62165 1.7321L67.9341 12.2681c1.114-.383 1.7647-1.5614 1.3219-2.6212L67.9341.00189C41.4181-.15756 17.9382 12.7952 5.35756 32.2681zM12.3365 19.3808c-.7197 1.0852.22474 2.4689 1.48945 2.1882L83.0535 5.69016c1.2647-.2807 1.7695-1.7985.9396-2.7929L83.0535 2.22635C72.9843 .50289 61.3872.00189 49.9966.00189c-14.2773 0-27.7936 3.47246-39.6601 9.6078v9.7711zM21.6 10.1729c-.8981 1.1543.16876 2.7381 1.55696 2.3609L91.4 4.67706c.7143-.19414 1.2-.84814 1.2-1.58457V1.22541c-6.9718-1.01073-14.1234-1.22352-21.4-.00189L21.6 10.1729zM33.2 5.09091c-.9878 1.23346.21118 2.97098 1.72604 2.4844L97.7718 7.56604c.8359.8359.2587 2.2438-.8979 2.2264l.00189.00189c-6.6748-1.29609-13.5892-1.97259-20.6574-1.97259-17.1218 0-33.1208 4.46296-47.01659 12.2681V5.09091z"/>
+          </svg>
+
+          <!-- Notion: N block -->
+          <svg class="h-6 sm:h-8 w-auto fill-slate-600 hover:fill-slate-200 transition-colors" role="img" aria-label="Notion" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6.017 4.313l55.333-4.087c6.797-.583 8.543-.19 12.817 2.917l17.663 12.443c2.913 2.137 3.883 2.723 3.883 5.053v68.243c0 4.277-1.553 6.803-6.99 7.193L24.467 99.967c-4.08.193-6.023-.387-8.16-3.113L3.3 79.94c-2.333-3.113-3.3-5.443-3.3-8.167V11.113c0-3.497 1.553-6.413 6.017-6.8z"/>
+            <path fill="white" d="M61.35.227l-55.333 4.086C1.553 4.7 0 7.617 0 11.113v60.66c0 2.723.967 5.054 3.3 8.167l13.007 16.913c2.137 2.723 4.08 3.307 8.16 3.113l64.257-3.89c5.44-.387 6.99-2.913 6.99-7.193V17.64c0-2.21-.873-2.847-3.5-4.733L74.167 3.143C69.893.033 68.147-.357 61.35.227zM25.043 19.354c-5.08.27-6.24.35-9.143-1.94L8.3 11.39c-.778-.78-.388-1.753.97-1.947l53.19-3.887c4.467-.387 6.793 1.167 8.54 2.527l9.123 6.61c.39.193 1.363 1.36.194 1.36l-54.857 3.303h-.417zM19.423 88.943V30.367c0-2.53.777-3.697 3.103-3.893L84.3 22.78c2.14-.193 3.107 1.167 3.107 3.693v57.97c0 2.53-.39 4.67-3.883 4.863l-60.377 3.5c-3.493.193-4.723-1.167-4.723-3.863zm59.6-54.827c.39 1.75 0 3.5-1.75 3.7l-2.91.577v42.773c-2.527 1.36-4.853 2.137-6.797 2.137-3.107 0-3.883-.973-6.21-3.887l-19.03-29.94v28.967l6.02 1.363s0 3.5-4.857 3.5l-13.39.777c-.39-.777 0-2.72 1.357-3.11l3.497-.97V36.553l-4.857-.387c-.39-1.75.583-4.277 3.3-4.473l14.367-.967 19.8 30.327v-26.83l-5.047-.58c-.39-2.143 1.163-3.7 3.103-3.89l13.4-.78z"/>
+          </svg>
+
+          <!-- Figma: simplified two-circle + square mark -->
+          <svg class="h-6 sm:h-8 w-auto fill-slate-600 hover:fill-slate-200 transition-colors" role="img" aria-label="Figma" viewBox="0 0 38 57" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 28.5A9.5 9.5 0 0 1 28.5 19 9.5 9.5 0 0 1 38 28.5 9.5 9.5 0 0 1 28.5 38 9.5 9.5 0 0 1 19 28.5z"/>
+            <path d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5A9.5 9.5 0 0 1 9.5 57 9.5 9.5 0 0 1 0 47.5z"/>
+            <path d="M19 0v19H9.5A9.5 9.5 0 0 1 0 9.5 9.5 9.5 0 0 1 9.5 0H19z"/>
+            <path d="M19 0h9.5A9.5 9.5 0 0 1 38 9.5 9.5 9.5 0 0 1 28.5 19H19V0z"/>
+            <path d="M0 28.5A9.5 9.5 0 0 1 9.5 19H19v19H9.5A9.5 9.5 0 0 1 0 28.5z"/>
+          </svg>
+
+          <!-- Supabase: S-bolt lightning bolt -->
+          <svg class="h-6 sm:h-8 w-auto fill-slate-600 hover:fill-slate-200 transition-colors" role="img" aria-label="Supabase" viewBox="0 0 109 113" xmlns="http://www.w3.org/2000/svg">
+            <path d="M63.7076 110.284C60.8481 113.885 55.0502 111.912 54.9813 107.314L53.9738 40.0627L99.1935 40.0627C107.384 40.0627 111.952 49.5228 106.859 55.9374L63.7076 110.284Z"/>
+            <path d="M63.7076 110.284C60.8481 113.885 55.0502 111.912 54.9813 107.314L53.9738 40.0627L99.1935 40.0627C107.384 40.0627 111.952 49.5228 106.859 55.9374L63.7076 110.284Z" opacity="0.2"/>
+            <path d="M45.317 2.07103C48.1765 -1.53037 53.9745 0.442937 54.0434 5.041L54.4849 72.2922H9.83113C1.64038 72.2922 -2.92775 62.8321 2.1655 56.4175L45.317 2.07103Z"/>
+          </svg>
+
         </div>
       </div>
     </section>
@@ -892,44 +1107,89 @@
                 </tr>
               </thead>
               <tbody>
-                <tr class="border-t border-base-700">
-                  <td class="sticky left-0 z-10 bg-base-800 px-6 py-4 font-medium text-teal-50">Channels &amp; Threads</td>
+                <!-- Row 1: Channels & Threads -->
+                <tr class="compare-row border-t border-base-700" data-detail="detail-1" aria-expanded="false">
+                  <td class="sticky left-0 z-10 bg-base-800 px-6 py-4 font-medium text-teal-50">
+                    <span class="flex items-center gap-2">Channels &amp; Threads <i data-lucide="chevron-down" class="compare-chevron w-4 h-4 text-slate-500 flex-shrink-0"></i></span>
+                  </td>
                   <td class="px-6 py-4 border-l-2 border-teal-500/30 bg-teal-500/5"><i data-lucide="check" class="w-5 h-5 text-teal-400"></i></td>
                   <td class="px-6 py-4"><i data-lucide="check" class="w-5 h-5 text-teal-400"></i></td>
                   <td class="px-6 py-4"><i data-lucide="check" class="w-5 h-5 text-teal-400"></i></td>
                 </tr>
-                <tr class="border-t border-base-700">
-                  <td class="sticky left-0 z-10 bg-base-800 px-6 py-4 font-medium text-teal-50">Video Huddles</td>
+                <tr id="detail-1" class="compare-detail-row border-b border-base-700/40">
+                  <td colspan="4" class="px-6 py-4 text-sm text-slate-400 bg-teal-500/[0.03] italic">Create unlimited public and private channels. Every message supports threaded replies to keep conversations organized.</td>
+                </tr>
+
+                <!-- Row 2: Video Huddles -->
+                <tr class="compare-row border-t border-base-700" data-detail="detail-2" aria-expanded="false">
+                  <td class="sticky left-0 z-10 bg-base-800 px-6 py-4 font-medium text-teal-50">
+                    <span class="flex items-center gap-2">Video Huddles <i data-lucide="chevron-down" class="compare-chevron w-4 h-4 text-slate-500 flex-shrink-0"></i></span>
+                  </td>
                   <td class="px-6 py-4 border-l-2 border-teal-500/30 bg-teal-500/5"><i data-lucide="check" class="w-5 h-5 text-teal-400"></i></td>
                   <td class="px-6 py-4 text-slate-400">Paid only</td>
                   <td class="px-6 py-4"><i data-lucide="check" class="w-5 h-5 text-teal-400"></i></td>
                 </tr>
-                <tr class="border-t border-base-700">
-                  <td class="sticky left-0 z-10 bg-base-800 px-6 py-4 font-medium text-teal-50">Full-text File Search</td>
+                <tr id="detail-2" class="compare-detail-row border-b border-base-700/40">
+                  <td colspan="4" class="px-6 py-4 text-sm text-slate-400 bg-teal-500/[0.03] italic">Start instant video calls with up to 50 participants. Screen sharing, reactions, and recording included.</td>
+                </tr>
+
+                <!-- Row 3: Full-text File Search -->
+                <tr class="compare-row border-t border-base-700" data-detail="detail-3" aria-expanded="false">
+                  <td class="sticky left-0 z-10 bg-base-800 px-6 py-4 font-medium text-teal-50">
+                    <span class="flex items-center gap-2">Full-text File Search <i data-lucide="chevron-down" class="compare-chevron w-4 h-4 text-slate-500 flex-shrink-0"></i></span>
+                  </td>
                   <td class="px-6 py-4 border-l-2 border-teal-500/30 bg-teal-500/5"><i data-lucide="check" class="w-5 h-5 text-teal-400"></i></td>
                   <td class="px-6 py-4"><i data-lucide="x" class="w-5 h-5 text-slate-600"></i></td>
                   <td class="px-6 py-4"><i data-lucide="check" class="w-5 h-5 text-teal-400"></i></td>
                 </tr>
-                <tr class="border-t border-base-700">
-                  <td class="sticky left-0 z-10 bg-base-800 px-6 py-4 font-medium text-teal-50">200+ Integrations</td>
+                <tr id="detail-3" class="compare-detail-row border-b border-base-700/40">
+                  <td colspan="4" class="px-6 py-4 text-sm text-slate-400 bg-teal-500/[0.03] italic">Search across all files shared in any channel. Supports PDF, Word, Excel, and 100+ file types.</td>
+                </tr>
+
+                <!-- Row 4: 200+ Integrations -->
+                <tr class="compare-row border-t border-base-700" data-detail="detail-4" aria-expanded="false">
+                  <td class="sticky left-0 z-10 bg-base-800 px-6 py-4 font-medium text-teal-50">
+                    <span class="flex items-center gap-2">200+ Integrations <i data-lucide="chevron-down" class="compare-chevron w-4 h-4 text-slate-500 flex-shrink-0"></i></span>
+                  </td>
                   <td class="px-6 py-4 border-l-2 border-teal-500/30 bg-teal-500/5"><i data-lucide="check" class="w-5 h-5 text-teal-400"></i></td>
                   <td class="px-6 py-4"><i data-lucide="check" class="w-5 h-5 text-teal-400"></i></td>
                   <td class="px-6 py-4"><i data-lucide="x" class="w-5 h-5 text-slate-600"></i></td>
                 </tr>
-                <tr class="border-t border-base-700">
-                  <td class="sticky left-0 z-10 bg-base-800 px-6 py-4 font-medium text-teal-50">End-to-end Encryption</td>
+                <tr id="detail-4" class="compare-detail-row border-b border-base-700/40">
+                  <td colspan="4" class="px-6 py-4 text-sm text-slate-400 bg-teal-500/[0.03] italic">Connect GitHub, Figma, Jira, Google Drive, Notion, and more. Build custom integrations with our API.</td>
+                </tr>
+
+                <!-- Row 5: End-to-end Encryption -->
+                <tr class="compare-row border-t border-base-700" data-detail="detail-5" aria-expanded="false">
+                  <td class="sticky left-0 z-10 bg-base-800 px-6 py-4 font-medium text-teal-50">
+                    <span class="flex items-center gap-2">End-to-end Encryption <i data-lucide="chevron-down" class="compare-chevron w-4 h-4 text-slate-500 flex-shrink-0"></i></span>
+                  </td>
                   <td class="px-6 py-4 border-l-2 border-teal-500/30 bg-teal-500/5"><i data-lucide="check" class="w-5 h-5 text-teal-400"></i></td>
                   <td class="px-6 py-4"><i data-lucide="x" class="w-5 h-5 text-slate-600"></i></td>
                   <td class="px-6 py-4"><i data-lucide="x" class="w-5 h-5 text-slate-600"></i></td>
                 </tr>
-                <tr class="border-t border-base-700">
-                  <td class="sticky left-0 z-10 bg-base-800 px-6 py-4 font-medium text-teal-50">Free Tier</td>
+                <tr id="detail-5" class="compare-detail-row border-b border-base-700/40">
+                  <td colspan="4" class="px-6 py-4 text-sm text-slate-400 bg-teal-500/[0.03] italic">All messages encrypted in transit and at rest. Zero-knowledge architecture &mdash; we can't read your messages.</td>
+                </tr>
+
+                <!-- Row 6: Free Tier -->
+                <tr class="compare-row border-t border-base-700" data-detail="detail-6" aria-expanded="false">
+                  <td class="sticky left-0 z-10 bg-base-800 px-6 py-4 font-medium text-teal-50">
+                    <span class="flex items-center gap-2">Free Tier <i data-lucide="chevron-down" class="compare-chevron w-4 h-4 text-slate-500 flex-shrink-0"></i></span>
+                  </td>
                   <td class="px-6 py-4 border-l-2 border-teal-500/30 bg-teal-500/5 text-teal-400">Up to 10 users</td>
                   <td class="px-6 py-4 text-slate-400">1 user</td>
                   <td class="px-6 py-4"><i data-lucide="x" class="w-5 h-5 text-slate-600"></i></td>
                 </tr>
-                <tr class="border-t border-base-700">
-                  <td class="sticky left-0 z-10 bg-base-800 px-6 py-4 font-medium text-teal-50">Storage</td>
+                <tr id="detail-6" class="compare-detail-row border-b border-base-700/40">
+                  <td colspan="4" class="px-6 py-4 text-sm text-slate-400 bg-teal-500/[0.03] italic">Full-featured free plan for small teams. No time limits, no feature gates.</td>
+                </tr>
+
+                <!-- Row 7: Storage -->
+                <tr class="compare-row border-t border-base-700" data-detail="detail-7" aria-expanded="false">
+                  <td class="sticky left-0 z-10 bg-base-800 px-6 py-4 font-medium text-teal-50">
+                    <span class="flex items-center gap-2">Storage <i data-lucide="chevron-down" class="compare-chevron w-4 h-4 text-slate-500 flex-shrink-0"></i></span>
+                  </td>
                   <td class="px-6 py-4 border-l-2 border-teal-500/30 bg-teal-500/5">
                     <span class="text-teal-400">100 GB</span>
                     <div class="bar-fill h-2 rounded-full bg-teal-400 mt-1" data-width="100%"></div>
@@ -942,6 +1202,9 @@
                     <span class="text-slate-400">10 GB</span>
                     <div class="bar-fill h-2 rounded-full bg-slate-600 mt-1" data-width="10%"></div>
                   </td>
+                </tr>
+                <tr id="detail-7" class="compare-detail-row border-b border-base-700/40">
+                  <td colspan="4" class="px-6 py-4 text-sm text-slate-400 bg-teal-500/[0.03] italic">Store files, images, and documents. Automatic backup and version history included on all plans.</td>
                 </tr>
               </tbody>
             </table>
@@ -960,9 +1223,26 @@
         <div class="text-center mb-16">
           <h2 class="font-display text-3xl sm:text-4xl font-bold text-teal-50">Simple, transparent pricing</h2>
           <p class="text-slate-400 mt-4 text-lg max-w-2xl mx-auto">No hidden fees. No surprises. Pick the plan that fits your team.</p>
+
+          <!-- Billing toggle -->
+          <div class="flex items-center justify-center gap-3 mt-8" role="group" aria-label="Billing period">
+            <span id="billing-monthly-label" class="text-sm font-medium text-slate-200">Monthly</span>
+            <button
+              id="pricing-toggle"
+              class="pricing-toggle-track"
+              role="switch"
+              aria-checked="false"
+              aria-labelledby="billing-toggle-label"
+            >
+              <span class="pricing-toggle-thumb"></span>
+            </button>
+            <span id="billing-annual-label" class="text-sm font-medium text-slate-400">
+              Annual <span class="text-teal-400 font-semibold">(Save 20%)</span>
+            </span>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start fade-up stagger">
+        <div id="pricing-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start fade-up stagger">
 
           <!-- Free Tier -->
           <div class="bg-base-800/50 glass rounded-2xl border border-base-700 p-8 hover-lift">
@@ -999,8 +1279,13 @@
             <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-amber-400 text-base-950 text-xs font-bold px-3 py-1 rounded-full">Most Popular</span>
             <p class="text-xl font-semibold text-teal-50">Pro</p>
             <p class="mt-2">
-              <span class="text-4xl font-display font-bold text-teal-50">$8</span>
-              <span class="text-slate-400"> /user/month</span>
+              <span class="text-4xl font-display font-bold text-teal-50 price-monthly">$8</span>
+              <span class="text-slate-400 price-monthly"> /user/month</span>
+              <span class="text-4xl font-display font-bold text-teal-50 price-annual">$6.40</span>
+              <span class="text-slate-400 price-annual"> /user/month</span>
+            </p>
+            <p class="price-annual text-xs text-teal-400 mt-1">
+              Billed annually &mdash; <span class="line-through text-slate-500">$8/mo</span>
             </p>
             <ul class="mt-6 space-y-3" role="list">
               <li class="flex items-center gap-2 text-slate-300">
@@ -1175,6 +1460,33 @@
           Get started for free
           <i data-lucide="arrow-right" class="w-5 h-5"></i>
         </a>
+
+        <!-- Email capture -->
+        <div class="mt-8">
+          <p class="text-base-950/60 text-sm mb-3 font-medium">Or subscribe for updates:</p>
+          <div id="email-capture-form" class="flex flex-col sm:flex-row gap-2 justify-center max-w-md mx-auto">
+            <label for="subscribe-email" class="sr-only">Email address</label>
+            <input
+              id="subscribe-email"
+              type="email"
+              placeholder="you@company.com"
+              autocomplete="email"
+              class="flex-1 bg-base-950/30 border border-base-950/20 text-white placeholder-base-950/50 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-white/30"
+              aria-label="Email address for updates"
+            >
+            <button
+              id="subscribe-submit"
+              type="button"
+              class="bg-base-950 text-white px-6 py-3 rounded-xl font-semibold text-sm hover:bg-base-800 transition-colors whitespace-nowrap"
+            >
+              Subscribe
+            </button>
+          </div>
+          <div id="email-success" class="hidden text-base-950 font-semibold text-sm mt-3">
+            <i data-lucide="check-circle" class="w-4 h-4 inline-block mr-1 align-text-bottom" aria-hidden="true"></i>
+            Thanks! We'll be in touch.
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1259,6 +1571,33 @@
 
     </div>
   </footer>
+
+  <!-- ─── Video Demo Modal ─── -->
+  <div
+    id="video-modal"
+    class="fixed inset-0 z-[100] items-center justify-center bg-black/80 p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="video-modal-title"
+    aria-hidden="true"
+  >
+    <div id="video-modal-container" class="relative bg-base-900 border border-base-700 rounded-2xl w-full max-w-4xl shadow-2xl">
+      <!-- Close button -->
+      <button
+        id="video-modal-close"
+        class="absolute top-4 right-4 z-10 flex items-center justify-center w-9 h-9 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-base-700/60 transition-colors"
+        aria-label="Close video modal"
+      >
+        <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+      </button>
+      <!-- Video area: 16:9 -->
+      <div class="aspect-video w-full rounded-2xl overflow-hidden bg-base-950 flex flex-col items-center justify-center gap-4">
+        <i data-lucide="play-circle" class="w-16 h-16 text-teal-400 opacity-60" aria-hidden="true"></i>
+        <p id="video-modal-title" class="text-slate-400 text-base font-medium">Demo video coming soon</p>
+        <p class="text-slate-600 text-sm">Check back shortly for a full product walkthrough.</p>
+      </div>
+    </div>
+  </div>
 
   <script>
     // 1. Lucide icon initialization
@@ -1423,6 +1762,301 @@
     }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
 
     barFills.forEach(el => barObserver.observe(el));
+
+    // ─────────────────────────────────────────────────────
+    // 9. PAGE LOAD ANIMATION
+    // ─────────────────────────────────────────────────────
+    (function initPageLoad() {
+      // Fade in body
+      requestAnimationFrame(() => {
+        document.body.classList.remove('page-loading');
+      });
+      // Slide down nav
+      const nav = document.getElementById('navbar');
+      if (nav) {
+        requestAnimationFrame(() => {
+          nav.classList.add('visible');
+        });
+      }
+      // Hero stagger delay
+      const heroContent = document.querySelector('.fade-up.stagger');
+      if (heroContent) {
+        heroContent.classList.add('hero-delay');
+      }
+    })();
+
+    // ─────────────────────────────────────────────────────
+    // 10. DARK / LIGHT MODE TOGGLE
+    // ─────────────────────────────────────────────────────
+    (function initThemeToggle() {
+      const html = document.documentElement;
+      const stored = localStorage.getItem('linkhub-theme');
+      // Default dark — apply stored preference
+      if (stored === 'light') {
+        html.classList.remove('dark');
+      } else {
+        html.classList.add('dark');
+      }
+
+      function setTheme(isDark) {
+        if (isDark) {
+          html.classList.add('dark');
+          localStorage.setItem('linkhub-theme', 'dark');
+        } else {
+          html.classList.remove('dark');
+          localStorage.setItem('linkhub-theme', 'light');
+        }
+        updateToggleIcons();
+      }
+
+      function updateToggleIcons() {
+        const isDark = html.classList.contains('dark');
+        const iconEl = document.getElementById('theme-icon');
+        const iconMobile = document.getElementById('theme-icon-mobile');
+        const labelMobile = document.getElementById('theme-label-mobile');
+        const iconName = isDark ? 'moon' : 'sun';
+        if (iconEl) {
+          iconEl.setAttribute('data-lucide', iconName);
+        }
+        if (iconMobile) {
+          iconMobile.setAttribute('data-lucide', iconName);
+        }
+        if (labelMobile) {
+          labelMobile.textContent = isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+        }
+        lucide.createIcons();
+      }
+
+      const toggleBtn = document.getElementById('theme-toggle');
+      const toggleBtnMobile = document.getElementById('theme-toggle-mobile');
+
+      function handleToggle() {
+        setTheme(!html.classList.contains('dark'));
+      }
+
+      if (toggleBtn) toggleBtn.addEventListener('click', handleToggle);
+      if (toggleBtnMobile) toggleBtnMobile.addEventListener('click', handleToggle);
+
+      updateToggleIcons();
+    })();
+
+    // ─────────────────────────────────────────────────────
+    // 11. TYPEWRITER EFFECT (Priya Patel card)
+    // ─────────────────────────────────────────────────────
+    (function initTypewriter() {
+      const typingDots = document.getElementById('typing-dots');
+      const typingMessage = document.getElementById('typing-message');
+      const typewriterText = document.getElementById('typewriter-text');
+      if (!typingDots || !typingMessage || !typewriterText) return;
+
+      const MESSAGE = 'Let me check the latest designs...';
+      let phase = 'dots'; // 'dots' | 'typing' | 'pausing'
+      let charIndex = 0;
+      let timer = null;
+
+      function startDotsPhase() {
+        phase = 'dots';
+        typingMessage.classList.add('hidden');
+        typingDots.classList.remove('hidden');
+        typewriterText.textContent = '';
+        charIndex = 0;
+        // After 2s show typing
+        timer = setTimeout(startTypingPhase, 2000);
+      }
+
+      function startTypingPhase() {
+        phase = 'typing';
+        typingDots.classList.add('hidden');
+        typingMessage.classList.remove('hidden');
+        typewriterText.textContent = '';
+        charIndex = 0;
+        typeNextChar();
+      }
+
+      function typeNextChar() {
+        if (charIndex < MESSAGE.length) {
+          typewriterText.textContent = MESSAGE.slice(0, charIndex + 1);
+          charIndex++;
+          timer = setTimeout(typeNextChar, 55);
+        } else {
+          // Fully typed — pause 2s then restart
+          timer = setTimeout(startDotsPhase, 2000);
+        }
+      }
+
+      // Begin after 3s (cards animate in first)
+      timer = setTimeout(startDotsPhase, 3000);
+    })();
+
+    // ─────────────────────────────────────────────────────
+    // 12. VIDEO DEMO MODAL
+    // ─────────────────────────────────────────────────────
+    (function initVideoModal() {
+      const modal = document.getElementById('video-modal');
+      const openBtn = document.getElementById('open-video-modal');
+      const closeBtn = document.getElementById('video-modal-close');
+      if (!modal || !openBtn) return;
+
+      // Focusable elements inside modal
+      function getFocusables() {
+        return Array.from(modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'));
+      }
+
+      function openModal() {
+        modal.style.display = 'flex';
+        modal.setAttribute('aria-hidden', 'false');
+        requestAnimationFrame(() => {
+          modal.classList.add('open');
+        });
+        document.body.style.overflow = 'hidden';
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeModal() {
+        modal.classList.add('closing');
+        modal.classList.remove('open');
+        setTimeout(() => {
+          modal.style.display = 'none';
+          modal.classList.remove('closing');
+          modal.setAttribute('aria-hidden', 'true');
+          document.body.style.overflow = '';
+          openBtn.focus();
+        }, 300);
+      }
+
+      openBtn.addEventListener('click', openModal);
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+
+      // Close on overlay background click
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      // Close on Escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) {
+          closeModal();
+        }
+        // Focus trap
+        if (e.key === 'Tab' && modal.classList.contains('open')) {
+          const focusables = getFocusables();
+          if (!focusables.length) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey) {
+            if (document.activeElement === first) {
+              e.preventDefault();
+              last.focus();
+            }
+          } else {
+            if (document.activeElement === last) {
+              e.preventDefault();
+              first.focus();
+            }
+          }
+        }
+      });
+    })();
+
+    // ─────────────────────────────────────────────────────
+    // 13. PRICING TOGGLE (Monthly / Annual)
+    // ─────────────────────────────────────────────────────
+    (function initPricingToggle() {
+      const toggle = document.getElementById('pricing-toggle');
+      const grid = document.getElementById('pricing-grid');
+      const monthlyLabel = document.getElementById('billing-monthly-label');
+      const annualLabel = document.getElementById('billing-annual-label');
+      if (!toggle || !grid) return;
+
+      let isAnnual = false;
+
+      toggle.addEventListener('click', () => {
+        isAnnual = !isAnnual;
+        toggle.classList.toggle('active', isAnnual);
+        toggle.setAttribute('aria-checked', String(isAnnual));
+
+        if (isAnnual) {
+          grid.classList.add('annual-active');
+          monthlyLabel.classList.remove('text-slate-200');
+          monthlyLabel.classList.add('text-slate-400');
+          annualLabel.classList.remove('text-slate-400');
+          annualLabel.classList.add('text-slate-200');
+        } else {
+          grid.classList.remove('annual-active');
+          monthlyLabel.classList.add('text-slate-200');
+          monthlyLabel.classList.remove('text-slate-400');
+          annualLabel.classList.add('text-slate-400');
+          annualLabel.classList.remove('text-slate-200');
+        }
+      });
+
+      // Keyboard support
+      toggle.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggle.click();
+        }
+      });
+    })();
+
+    // ─────────────────────────────────────────────────────
+    // 14. COMPARISON TABLE — expandable rows
+    // ─────────────────────────────────────────────────────
+    (function initCompareTable() {
+      const compareRows = document.querySelectorAll('.compare-row');
+      compareRows.forEach(row => {
+        row.setAttribute('role', 'button');
+        row.setAttribute('tabindex', '0');
+
+        function toggleRow() {
+          const detailId = row.getAttribute('data-detail');
+          const detailRow = document.getElementById(detailId);
+          const chevron = row.querySelector('.compare-chevron');
+          if (!detailRow) return;
+
+          const isOpen = detailRow.classList.contains('open');
+          detailRow.classList.toggle('open', !isOpen);
+          if (chevron) chevron.classList.toggle('open', !isOpen);
+          row.setAttribute('aria-expanded', String(!isOpen));
+        }
+
+        row.addEventListener('click', toggleRow);
+        row.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleRow();
+          }
+        });
+      });
+    })();
+
+    // ─────────────────────────────────────────────────────
+    // 15. EMAIL CAPTURE
+    // ─────────────────────────────────────────────────────
+    (function initEmailCapture() {
+      const form = document.getElementById('email-capture-form');
+      const submitBtn = document.getElementById('subscribe-submit');
+      const successMsg = document.getElementById('email-success');
+      const emailInput = document.getElementById('subscribe-email');
+      if (!submitBtn || !form || !successMsg || !emailInput) return;
+
+      submitBtn.addEventListener('click', () => {
+        const val = emailInput.value.trim();
+        if (!val || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+          emailInput.focus();
+          emailInput.reportValidity && emailInput.reportValidity();
+          return;
+        }
+        form.classList.add('hidden');
+        successMsg.classList.remove('hidden');
+        lucide.createIcons();
+      });
+
+      emailInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') submitBtn.click();
+      });
+    })();
+
   </script>
 
 </body>
